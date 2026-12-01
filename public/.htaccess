@@ -23,3 +23,8 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+<IfModule mod_headers.c>
+    # Keep this site out of search engines (pages, images and assets).
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+</IfModule>
