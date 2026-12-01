@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Design tokens from lonelyplanet.com-design.md ("Lonely Planet Modern").
+ * Proprietary faces are mapped to the closest open Google Fonts:
+ *   American Grotesk Compressed -> Anton
+ *   ABC Arizona Flare           -> Fraunces
+ *   American Grotesk / ABC Monument Grotesk -> Inter Tight
+ *   ABC Monument Grotesk Mono   -> DM Mono
+ */
+@theme {
+    --color-primary: #0046ba;
+    --color-secondary: #1f2528;
+    --color-tertiary: #ffffff;
+    --color-neutral: #f2f2f2;
+    --color-surface: #ffffff;
+    --color-on-surface: #1f2528;
+    --color-error: #d92d20;
+    --color-border: #e5e7eb;
+    --color-muted: #dcdbd8;
+
+    --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-mono: 'DM Mono', ui-monospace, monospace;
+
+    --text-display: 88px;
+    --text-display--line-height: 1;
+    --text-headline-xl: 72px;
+    --text-headline-xl--line-height: 1;
+    --text-headline-lg: 61px;
+    --text-headline-lg--line-height: 1.2;
+    --text-headline-md: 42px;
+    --text-headline-md--line-height: 1.31;
+    --text-headline-sm: 29px;
+    --text-headline-sm--line-height: 1.21;
+    --text-body-lg: 20px;
+    --text-body-lg--line-height: 1.4;
+
+    --spacing-gutter: 66px;
+
+    --animate-marquee: marquee 40s linear infinite;
+
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-neutral font-sans text-on-surface antialiased;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex h-12 items-center gap-2 rounded-full bg-secondary px-5 font-mono text-base tracking-[0.02em] text-tertiary transition-colors duration-200 hover:bg-primary;
+    }
+
+    .btn-secondary {
+        @apply inline-flex h-12 items-center gap-2 rounded-full border border-tertiary/60 bg-transparent px-5 font-mono text-base tracking-[0.02em] text-tertiary transition-colors duration-200 hover:bg-tertiary hover:text-secondary;
+    }
+
+    .chip {
+        @apply inline-flex items-center rounded-full bg-neutral px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] text-on-surface;
+    }
+
+    .label-sm {
+        @apply font-mono text-xs uppercase tracking-[0.08em];
+    }
+
+    .card {
+        @apply rounded-lg border border-border bg-surface p-4;
+    }
+
+    .input {
+        @apply w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-on-surface outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20;
+    }
+
+    /* Scroll-reveal driven by Alpine's x-intersect */
+    .reveal {
+        @apply translate-y-8 opacity-0 transition duration-700 ease-out;
+    }
+
+    .reveal.is-visible {
+        @apply translate-y-0 opacity-100;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        transform: none;
+        opacity: 1;
+        transition: none;
+    }
+
+    .animate-marquee {
+        animation: none;
+    }
+}
