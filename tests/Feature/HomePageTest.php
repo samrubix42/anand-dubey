@@ -74,4 +74,29 @@ class HomePageTest extends TestCase
 
         Log::shouldHaveReceived('info')->once();
     }
+
+    public function test_home2_page_renders_editorial_layout_and_images(): void
+    {
+        $this->get('/home2')
+            ->assertOk()
+            ->assertSeeLivewire('pages::home2')
+            ->assertSeeLivewire('contact-form')
+            ->assertSee('font-warikoo-sans', false)
+            ->assertSee('images/home2-hero-banner.webp')
+            ->assertSee('images/home2-facility.webp')
+            ->assertSee('images/home2-speaking.webp')
+            ->assertSee('images/impact-retail.webp')
+            ->assertSee('images/jensen-industrial.webp')
+            ->assertSee('Three chapters')
+            ->assertSee('home2-contact-dialog-title');
+    }
+
+    public function test_home2_switches_career_chapters(): void
+    {
+        Livewire::test('pages::home2')
+            ->assertSet('selectedChapter', 'jensen')
+            ->call('selectChapter', 'als')
+            ->assertSet('selectedChapter', 'als')
+            ->assertSee('Country Manager — India, Nepal & Bhutan');
+    }
 }
