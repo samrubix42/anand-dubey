@@ -84,25 +84,24 @@
     </header>
 
     <main>
-        {{-- ───────────── Warikoo-Style Atmospheric Hero Over Wide Imagery ───────────── --}}
-        <section id="top" class="relative flex min-h-[min(90svh,780px)] items-end overflow-hidden bg-secondary text-tertiary">
+        {{-- ───────────── Warikoo-Style Hero Over Dark Studio Background + Crisp Cutout Portrait ───────────── --}}
+        <section id="top" class="relative overflow-hidden bg-secondary text-tertiary">
             <img
-                src="{{ asset('images/home2-hero-banner.webp') }}"
-                alt="Anand Dubey, Country Head for India and South Asia at JENSEN Group"
+                src="{{ asset('images/home2-hero-bg.webp') }}"
+                alt=""
+                aria-hidden="true"
                 width="1344"
                 height="756"
-                fetchpriority="high"
-                class="absolute inset-0 h-full w-full object-cover object-[78%_20%] sm:object-right-top"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover"
             >
-            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/80 to-secondary/35 md:bg-gradient-to-r md:from-secondary md:via-secondary/85 md:to-transparent"></div>
 
-            <div class="relative mx-auto w-full max-w-[1200px] px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-24">
-                <div class="max-w-2xl">
+            <div class="relative mx-auto grid max-w-[1200px] items-end gap-8 px-5 pt-28 md:px-8 md:pt-32 lg:grid-cols-12 lg:gap-12">
+                <div class="lg:col-span-7 lg:self-center lg:pb-16">
                     <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                         Country Head · India &amp; South Asia · JENSEN Group
                     </p>
 
-                    <h1 class="font-warikoo-display mt-5 text-[clamp(3.25rem,7.2vw,6.875rem)] font-normal leading-[0.98] tracking-[-0.03em] text-tertiary">
+                    <h1 class="font-warikoo-display mt-5 text-[clamp(2.85rem,5.8vw,5.5rem)] font-normal leading-[0.98] tracking-[-0.03em] text-tertiary">
                         Building India’s<br>laundry future<span class="text-primary">.</span>
                     </h1>
 
@@ -118,6 +117,17 @@
                             Explore his story
                         </a>
                     </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <img
+                        src="{{ asset('images/anand-dubey.webp') }}"
+                        alt="Anand Dubey, Country Head for India and South Asia at JENSEN Group"
+                        width="864"
+                        height="1152"
+                        fetchpriority="high"
+                        class="mx-auto block h-auto max-h-[min(74svh,640px)] w-auto lg:ml-auto lg:mr-0"
+                    >
                 </div>
             </div>
         </section>
