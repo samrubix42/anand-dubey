@@ -7,60 +7,6 @@ use Livewire\Component;
 
 new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class extends Component
 {
-    public string $selectedChapter = 'jensen';
-
-    public function selectChapter(string $chapter): void
-    {
-        if (array_key_exists($chapter, $this->chapters())) {
-            $this->selectedChapter = $chapter;
-        }
-    }
-
-    /**
-     * @return array<string, array{period: string, company: string, role: string, location: string, summary: string, highlights: list<string>}>
-     */
-    private function chapters(): array
-    {
-        return [
-            'early' => [
-                'period' => 'Post-MBA',
-                'company' => 'Godrej & Boyce · KOHLER',
-                'role' => 'Business Development & Channel Management',
-                'location' => 'India',
-                'summary' => 'After completing an MBA, Anand built his commercial foundation with multinational brands, mastering distribution networks and market entry at scale.',
-                'highlights' => [
-                    'Business development across emerging regional territories',
-                    'Channel and dealer network management',
-                    'Go-to-market execution for institutional categories',
-                ],
-            ],
-            'als' => [
-                'period' => '2014 — 2025 · 11 years',
-                'company' => 'Alliance Laundry Systems',
-                'role' => 'Country Manager — India, Nepal & Bhutan',
-                'location' => 'India · Nepal · Bhutan',
-                'summary' => 'Joined as the company’s first employee in India and spent eleven years building commercial laundry ecosystems, dealer networks, and the organised retail franchise model.',
-                'highlights' => [
-                    'First Alliance Laundry Systems employee in India',
-                    'Backed early self-service laundromats and the UClean franchise launch',
-                    'Speed Queen-equipped retail stores scaled from ~1,000 to 5,000+',
-                ],
-            ],
-            'jensen' => [
-                'period' => 'Since June 2025',
-                'company' => 'JENSEN Group',
-                'role' => 'Country Head — India & South Asia',
-                'location' => 'India & South Asia',
-                'summary' => 'Leads JENSEN Group’s expansion across India and South Asia, focused on automated industrial laundry and large on-premise installations for healthcare, hospitality, and institutions.',
-                'highlights' => [
-                    'Nine JENSEN tunnel washers running in India, including four for Indian Railways',
-                    'Service engineers and local spare parts reaching Tier-2 and Tier-3 cities',
-                    'High-throughput automation with measurable water and energy savings',
-                ],
-            ],
-        ];
-    }
-
     /**
      * @return array<string, mixed>
      */
@@ -70,7 +16,7 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
             'navigation' => [
                 'About' => '#about',
                 'Story' => '#story',
-                'Career' => '#career',
+                'Career' => route('about').'#career',
                 'Impact' => '#impact',
                 'JENSEN' => '#jensen',
                 'Gallery' => '#gallery',
@@ -81,7 +27,7 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
                 'Home' => '#top',
                 'About' => '#about',
                 'Story' => '#story',
-                'Career' => '#career',
+                'Career' => route('about').'#career',
                 'Impact' => '#impact',
                 'JENSEN' => '#jensen',
                 'Gallery' => '#gallery',
@@ -111,8 +57,6 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
                 ['title' => 'Market expansion', 'body' => 'Growing organised retail laundry from pioneer stores to national scale.'],
                 ['title' => 'Industrial laundry systems', 'body' => 'Delivering automated, water- and energy-efficient lines for institutions.'],
             ],
-
-            'chapters' => $this->chapters(),
 
             'journey' => [
                 ['when' => '1991', 'title' => 'Jawahar Navodaya Vidyalaya', 'body' => 'The first student from his region to qualify for JNV.'],

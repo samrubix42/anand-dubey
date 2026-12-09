@@ -24,11 +24,26 @@
         {{-- ───────────── About ───────────── --}}
         @include('partials.about', ['label' => '01 · About'])
 
+        {{-- ───────────── Career (Livewire) ───────────── --}}
+        <section id="career" class="scroll-mt-20 border-t border-border">
+            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
+                <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <div class="max-w-2xl">
+                        <p class="label-sm text-primary">02 · Career</p>
+                        <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Three chapters</h2>
+                    </div>
+                    <p class="max-w-xs text-sm text-secondary/60">Tap a chapter to see the role, what it involved and what came of it.</p>
+                </div>
+
+                <livewire:career-timeline />
+            </div>
+        </section>
+
         {{-- ───────────── Contact (inline form) ───────────── --}}
         <section id="contact" class="scroll-mt-20 border-t border-border bg-surface">
             <div class="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-5">
-                    <p class="label-sm text-primary">02 · Contact</p>
+                    <p class="label-sm text-primary">03 · Contact</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Get in touch</h2>
                     <p class="mt-5 max-w-md leading-relaxed text-secondary/65">Planning a centralised laundry hub, upgrading a hotel or hospital operation, or building a retail laundry brand? Send a message and Anand’s team will get back to you.</p>
 

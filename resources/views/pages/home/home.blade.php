@@ -103,25 +103,12 @@
             </div>
         </section>
 
-        {{-- ───────────── Career (Livewire) ───────────── --}}
-        <section id="career" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-            <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                <div class="max-w-2xl">
-                    <p class="label-sm text-primary">04 · Career</p>
-                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Three chapters</h2>
-                </div>
-                <p class="max-w-xs text-sm text-secondary/60">Tap a chapter to see the role, what it involved and what came of it.</p>
-            </div>
-
-            <livewire:career-timeline />
-        </section>
-
         {{-- ───────────── Journey ───────────── --}}
-        <section id="journey" class="scroll-mt-20 border-y border-border bg-surface">
+        <section id="journey" class="scroll-mt-20 border-b border-border bg-surface">
             <div class="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
                 <div class="lg:col-span-4">
                     <div class="lg:sticky lg:top-28">
-                        <p class="label-sm text-primary">05 · Journey</p>
+                        <p class="label-sm text-primary">04 · Journey</p>
                         <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">From one laundromat to a national industry.</h2>
                         <p class="mt-5 text-secondary/60">Key moments, year by year.</p>
                     </div>
@@ -162,7 +149,7 @@
             <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
                 <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                     <div class="lg:col-span-6">
-                        <p class="label-sm text-primary">06 · Impact</p>
+                        <p class="label-sm text-primary">05 · Impact</p>
                         <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">Laying the foundations of organised retail laundry.</h2>
                         <p class="mt-4 max-w-xl text-body-lg text-tertiary/70">From India’s earliest self-service laundromats to nationwide franchise chains, helping move commercial garment care into modern, standardised retail outlets.</p>
                     </div>
@@ -222,7 +209,7 @@
         <section id="jensen" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28" x-data="{ sector: 'hospitality' }">
             <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                 <div class="lg:col-span-6">
-                    <p class="label-sm text-primary">07 · JENSEN today</p>
+                    <p class="label-sm text-primary">06 · JENSEN today</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Industrial laundry, done right</h2>
                     <p class="mt-4 max-w-xl text-body-lg text-secondary/65">At JENSEN, his aim is to help hotels, hospitals, and institutions adopt automation, energy efficiency, and water conservation without compromising profitability.</p>
                 </div>
@@ -306,7 +293,7 @@
         <section id="awards" class="scroll-mt-20 border-t border-border bg-surface">
             <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
                 <div class="max-w-2xl">
-                    <p class="label-sm text-primary">08 · Awards</p>
+                    <p class="label-sm text-primary">07 · Awards</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Recognition</h2>
                     <p class="mt-4 text-secondary/60">Acknowledgement of his contribution to India’s laundry industry.</p>
                 </div>
@@ -341,10 +328,10 @@
         </section>
 
         {{-- ───────────── Gallery (auto-playing carousel) ───────────── --}}
-        @include('partials.gallery', ['label' => '09 · Gallery'])
+        @include('partials.gallery', ['label' => '08 · Gallery'])
 
         {{-- ───────────── Media (auto-sliding press strip) ───────────── --}}
-        @include('partials.media-slider', ['label' => '10 · Media'])
+        @include('partials.media-slider', ['label' => '09 · Media'])
 
         {{-- ───────────── Vision + contact call-to-action ───────────── --}}
         <section id="contact" class="scroll-mt-20 px-5 pb-20 md:px-8 md:pb-28">

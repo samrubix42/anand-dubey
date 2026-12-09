@@ -255,98 +255,23 @@
             </div>
         </section>
 
-        {{-- ───────────── 03 · Career: Stepper Track + Clean Editorial Spotlight + Ledger ───────────── --}}
-        <section id="career" class="scroll-mt-20 bg-neutral py-20 md:py-28">
+        {{-- ───────────── 04 · Journey: Chronological Ledger ───────────── --}}
+        <section id="journey" class="scroll-mt-20 bg-neutral py-20 md:py-28">
             <div class="mx-auto max-w-[1200px] px-5 md:px-8">
-                <div class="mx-auto max-w-2xl text-center">
-                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">04 · Career</p>
-                    <h2 class="mt-3 text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-secondary md:text-[46px]">Three chapters</h2>
-                    <p class="mt-3 text-base font-light text-secondary/65">Select a stage along the timeline to view the mandate and outcomes.</p>
-                </div>
-
-                {{-- Connected Horizontal Stepper --}}
-                <div class="relative mt-12">
-                    <div aria-hidden="true" class="absolute inset-x-16 top-4 hidden h-px bg-border md:block"></div>
-
-                    <div class="grid gap-4 md:grid-cols-3" role="tablist" aria-label="Career chapters">
-                        @foreach ($chapters as $key => $chapter)
-                            @php($isSelected = $selectedChapter === $key)
-                            <button
-                                wire:key="h2-chapter-{{ $key }}"
-                                type="button"
-                                role="tab"
-                                aria-selected="{{ $isSelected ? 'true' : 'false' }}"
-                                wire:click="selectChapter('{{ $key }}')"
-                                @class([
-                                    'group relative flex flex-col items-start rounded-lg border p-5 text-left transition-colors md:items-center md:border-transparent md:bg-transparent md:p-0 md:text-center',
-                                    'border-secondary bg-surface' => $isSelected,
-                                    'border-border bg-surface/70' => ! $isSelected,
-                                ])
-                            >
-                                <span @class([
-                                    'relative z-10 flex size-8 items-center justify-center rounded-full border text-xs font-semibold transition-colors',
-                                    'border-primary bg-primary text-tertiary' => $isSelected,
-                                    'border-border bg-surface text-stone group-hover:border-secondary group-hover:text-secondary' => ! $isSelected,
-                                ])>
-                                    0{{ $loop->iteration }}
-                                </span>
-
-                                <span @class([
-                                    'mt-3 text-xs font-semibold uppercase tracking-[0.12em]',
-                                    'text-primary' => $isSelected,
-                                    'text-stone' => ! $isSelected,
-                                ])>{{ $chapter['period'] }}</span>
-
-                                <span @class([
-                                    'mt-1 text-lg font-medium tracking-tight transition-colors',
-                                    'text-secondary' => $isSelected,
-                                    'text-secondary/60 group-hover:text-secondary' => ! $isSelected,
-                                ])>{{ $chapter['company'] }}</span>
-                            </button>
-                        @endforeach
-                    </div>
-                </div>
-
-                @php($activeChapter = $chapters[$selectedChapter])
-                <article class="relative mt-8 rounded-lg border border-border bg-surface p-6 md:p-10" role="tabpanel">
-                    <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-                        <div class="lg:col-span-6">
-                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{{ $activeChapter['location'] }}</p>
-                            <h3 class="mt-4 text-2xl font-normal leading-snug text-secondary md:text-[32px]">{{ $activeChapter['role'] }}</h3>
-                            <p class="mt-1 text-sm text-stone">{{ $activeChapter['company'] }} · {{ $activeChapter['period'] }}</p>
-                            <p class="mt-5 text-base font-light leading-[1.75] text-secondary/75">{{ $activeChapter['summary'] }}</p>
-                        </div>
-
-                        <div class="border-l-2 border-primary pl-6 lg:col-span-6">
-                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-stone">Key outcomes</p>
-                            <ul class="mt-4 space-y-4">
-                                @foreach ($activeChapter['highlights'] as $index => $highlight)
-                                    <li wire:key="h2-hl-{{ $selectedChapter }}-{{ $index }}" class="flex items-start gap-3 text-sm font-light leading-relaxed text-secondary/80 md:text-[15px]">
-                                        <span class="mt-0.5 text-xs font-semibold text-primary">0{{ $index + 1 }}</span>
-                                        <span>{{ $highlight }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div wire:loading.flex wire:target="selectChapter" class="absolute inset-0 items-center justify-center rounded-lg bg-surface/80">
-                        <span class="text-xs font-semibold uppercase tracking-[0.12em] text-stone">Loading…</span>
-                    </div>
-                </article>
-
-                {{-- Chronological Ledger (3-column clean rows) --}}
-                <div class="mt-16">
+                <div>
                     <div class="flex flex-col gap-2 pb-5 md:flex-row md:items-end md:justify-between">
-                        <h3 class="text-2xl font-normal text-secondary">Year by year</h3>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">04 · Journey</p>
+                            <h2 class="mt-3 text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-secondary md:text-[46px]">Year by year</h2>
+                        </div>
                         <p class="text-sm font-light text-stone">Key milestones from first hire to industrial scale.</p>
                     </div>
 
-                    <ol class="divide-y divide-border border-y border-border bg-surface px-5 md:px-8">
+                    <ol class="mt-3 divide-y divide-border border-y border-border bg-surface px-5 md:px-8">
                         @foreach ($journey as $index => $step)
                             <li wire:key="h2-journey-{{ $index }}" class="grid gap-2 py-5 md:grid-cols-[150px_260px_1fr] md:items-baseline md:gap-8">
                                 <span class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{{ $step['when'] }}</span>
-                                <h4 class="text-base font-medium text-secondary">{{ $step['title'] }}</h4>
+                                <h3 class="text-base font-medium text-secondary">{{ $step['title'] }}</h3>
                                 <p class="text-sm font-light leading-relaxed text-secondary/70">{{ $step['body'] }}</p>
                             </li>
                         @endforeach

@@ -26,7 +26,7 @@ class Profile
         return [
             'About' => route('about'),
             'Story' => $home.'#story',
-            'Career' => $home.'#career',
+            'Career' => route('about').'#career',
             'JENSEN' => $home.'#jensen',
             'Gallery' => $home.'#gallery',
             'Media' => $home.'#media',
@@ -44,7 +44,7 @@ class Profile
             'Home' => $home,
             'About' => route('about'),
             'Story' => $home.'#story',
-            'Career' => $home.'#career',
+            'Career' => route('about').'#career',
             'Journey' => $home.'#journey',
             'Impact' => $home.'#impact',
             'JENSEN' => $home.'#jensen',

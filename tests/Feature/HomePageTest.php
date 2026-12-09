@@ -14,7 +14,6 @@ class HomePageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSeeLivewire('pages::home')
-            ->assertSeeLivewire('career-timeline')
             ->assertSeeLivewire('contact-form')
             ->assertSee('JENSEN Group')
             ->assertSee('Washeteria')
@@ -66,6 +65,8 @@ class HomePageTest extends TestCase
             ->assertSee('About Anand Dubey')
             ->assertSee('id="about"', false)
             ->assertSee('id="contact"', false)
+            ->assertSeeLivewire('career-timeline')
+            ->assertSee('Three chapters')
             ->assertSee('At a glance')
             ->assertSee('Purebadal, Bhadohi')
             ->assertSee('Get in touch');
@@ -126,16 +127,8 @@ class HomePageTest extends TestCase
             ->assertSee('images/home2-speaking.webp')
             ->assertSee('images/impact-retail.webp')
             ->assertSee('images/jensen-industrial.webp')
-            ->assertSee('Three chapters')
+            ->assertSee('Year by year')
+            ->assertDontSee('Three chapters')
             ->assertSee('home2-contact-dialog-title');
-    }
-
-    public function test_home2_switches_career_chapters(): void
-    {
-        Livewire::test('pages::home2')
-            ->assertSet('selectedChapter', 'jensen')
-            ->call('selectChapter', 'als')
-            ->assertSet('selectedChapter', 'als')
-            ->assertSee('Country Manager — India, Nepal & Bhutan');
     }
 }
