@@ -20,7 +20,9 @@ class HomePageTest extends TestCase
             ->assertSee('UClean')
             ->assertSee('At a glance')
             ->assertSee('TumbleDry')
-            ->assertSee('images/anand-dubey.webp');
+            ->assertSee('images/anand-dubey.webp')
+            ->assertSee('contact-dialog-title')
+            ->assertSee('Back to top');
     }
 
     public function test_career_timeline_switches_chapters(): void

@@ -62,8 +62,8 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
         x-data="{ scrolled: false, open: false }"
         x-init="scrolled = window.scrollY > 24"
         @scroll.window="scrolled = window.scrollY > 24"
-        :class="scrolled || open ? 'bg-surface/95 text-on-surface border-border backdrop-blur' : 'bg-transparent text-tertiary border-transparent'"
-        class="fixed inset-x-0 top-0 z-50 border-b text-tertiary transition-colors duration-300"
+        :class="scrolled || open ? 'bg-surface/95 text-on-surface border-border shadow-sm backdrop-blur' : 'bg-transparent text-tertiary border-transparent'"
+        class="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,color,border-color] duration-300"
     >
         <nav class="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 md:h-[72px] md:px-9">
             <a href="#top" class="font-display text-2xl uppercase tracking-wide">Anand Dubey</a>
@@ -79,7 +79,7 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
                 @endforeach
             </ul>
 
-            <a href="#contact" class="hidden !h-10 !px-4 !text-sm md:inline-flex" :class="scrolled ? 'btn-primary' : 'btn-secondary'">Get in touch</a>
+            <button type="button" @click="$dispatch('open-contact')" class="hidden !h-10 !px-4 !text-sm md:inline-flex" :class="scrolled || open ? 'btn-primary' : 'btn-secondary'">Get in touch</button>
 
             <button type="button" class="md:hidden" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
                 <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -91,72 +91,49 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
 
         <div x-show="open" x-cloak x-collapse class="border-t border-border bg-surface md:hidden">
             <ul class="flex flex-col px-4 py-4">
-                @foreach ([...$navigation, 'Contact' => '#contact'] as $label => $href)
+                @foreach ($navigation as $label => $href)
                     <li wire:key="mobile-nav-{{ $label }}">
                         <a href="{{ $href }}" @click="open = false" class="block py-3 font-display text-3xl uppercase">{{ $label }}</a>
                     </li>
                 @endforeach
+                <li class="pt-3">
+                    <button type="button" @click="open = false; $dispatch('open-contact')" class="btn-primary w-full justify-center">Get in touch</button>
+                </li>
             </ul>
         </div>
     </header>
 
     {{-- ───────────── Hero ───────────── --}}
-    <section id="top" class="relative isolate overflow-hidden bg-primary text-tertiary" x-data="{ ready: false }" x-init="setTimeout(() => ready = true, 60)">
-        <div class="mx-auto grid max-w-[1280px] items-end gap-6 px-4 pt-28 md:px-9 md:pt-32 lg:min-h-[min(88svh,820px)] lg:grid-cols-12 lg:gap-0">
-            {{-- Copy --}}
-            <div class="pb-4 lg:col-span-7 lg:self-center lg:pb-20">
-                <p class="label-sm text-tertiary/75 transition duration-700" :class="ready ? 'opacity-100' : 'opacity-0'">
-                    Country Head · India &amp; South Asia
-                </p>
-
-                <h1 class="mt-6 font-display text-[clamp(2.75rem,6.2vw,5.75rem)] uppercase leading-[0.95]">
-                    @foreach (['Building India’s', 'laundry industry.'] as $index => $line)
-                        <span class="block overflow-hidden" wire:key="hero-line-{{ $index }}">
-                            <span class="block transition duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)]" :class="ready ? 'translate-y-0' : 'translate-y-full'" style="transition-delay: {{ 100 + $index * 120 }}ms">{{ $line }}</span>
-                        </span>
-                    @endforeach
-                </h1>
-
-                <p class="mt-6 max-w-lg text-lg leading-relaxed text-tertiary/80 transition delay-500 duration-700" :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'">
-                    Anand Dubey has spent more than a decade shaping how India washes — from the country’s earliest self-service laundromats to automated tunnel washers in five-star hotels.
-                </p>
-
-                <div class="mt-8 flex flex-wrap items-center gap-3 transition delay-700 duration-700" :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'">
-                    <a href="#about" class="btn-primary">About Anand <span aria-hidden="true">→</span></a>
-                    <a href="#contact" class="btn-secondary">Get in touch</a>
-                </div>
-
-                <dl class="mt-12 hidden max-w-lg grid-cols-3 gap-6 border-t border-tertiary/20 pt-6 transition delay-[900ms] duration-700 sm:grid" :class="ready ? 'opacity-100' : 'opacity-0'">
-                    @foreach (['10+' => 'Years in laundry', '5,000+' => 'Retail stores', '3' => 'Sectors served'] as $value => $label)
-                        <div wire:key="hero-stat-{{ $loop->index }}" class="flex flex-col-reverse gap-2">
-                            <dt class="label-sm text-tertiary/60">{{ $label }}</dt>
-                            <dd class="font-display text-4xl leading-none">{{ $value }}</dd>
-                        </div>
-                    @endforeach
-                </dl>
-            </div>
-
-            {{-- Portrait --}}
-            <div class="relative mx-auto w-full max-w-[420px] self-end sm:max-w-[480px] lg:col-span-5 lg:max-w-none">
-                <div aria-hidden="true" class="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-tertiary/10 transition duration-1000" :class="ready ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"></div>
-                <div aria-hidden="true" class="absolute inset-x-[2%] bottom-0 top-[8%] rounded-t-full border border-dashed border-tertiary/20"></div>
-
+    <section id="top" class="bg-primary text-tertiary" x-data="{ ready: false }" x-init="setTimeout(() => ready = true, 60)">
+        <div class="mx-auto grid max-w-[1280px] items-end gap-10 px-4 pt-24 md:px-9 md:pt-28 lg:grid-cols-12 lg:gap-12">
+            {{-- Portrait (left) --}}
+            <div class="order-2 lg:order-1 lg:col-span-5">
                 <img
                     src="{{ asset('images/anand-dubey.webp') }}"
                     alt="Anand Dubey speaking at an industry event"
                     width="1100"
                     height="1366"
                     fetchpriority="high"
-                    class="relative mx-auto block h-auto max-h-[min(72svh,680px)] w-auto object-contain object-bottom transition duration-[1100ms] ease-[cubic-bezier(.2,.7,.2,1)]"
-                    :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+                    class="mx-auto block h-auto max-h-[min(70svh,640px)] w-auto transition duration-700 ease-out lg:mx-0"
+                    :class="ready ? 'opacity-100' : 'opacity-0'"
                 >
+            </div>
 
-                <div
-                    class="absolute bottom-6 left-0 rounded-lg bg-surface px-4 py-3 text-on-surface shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition delay-[1100ms] duration-700 md:bottom-10 lg:-left-6"
-                    :class="ready ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'"
-                >
-                    <span class="label-sm text-on-surface/50">Now at</span>
-                    <span class="block text-lg font-semibold leading-tight">JENSEN Group</span>
+            {{-- Copy (right) --}}
+            <div class="order-1 lg:order-2 lg:col-span-7 lg:self-center lg:pb-16">
+                <p class="label-sm text-tertiary/75">Country Head · India &amp; South Asia</p>
+
+                <h1 class="mt-5 font-display text-[clamp(2.75rem,5.6vw,5.25rem)] uppercase leading-[0.95]">
+                    Building India’s<br>laundry industry.
+                </h1>
+
+                <p class="mt-6 max-w-lg text-lg leading-relaxed text-tertiary/80">
+                    Anand Dubey has spent more than a decade shaping how India washes — from the country’s earliest self-service laundromats to automated tunnel washers in five-star hotels.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <a href="#about" class="btn-primary">About Anand <span aria-hidden="true">→</span></a>
+                    <button type="button" @click="$dispatch('open-contact')" class="btn-secondary">Get in touch</button>
                 </div>
             </div>
         </div>
@@ -447,26 +424,98 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
         </div>
     </section>
 
-    {{-- ───────────── Contact (Livewire) ───────────── --}}
-    <section id="contact" class="scroll-mt-20 bg-secondary text-tertiary">
-        <div class="mx-auto grid max-w-[1280px] gap-12 px-4 py-20 md:px-9 md:py-28 lg:grid-cols-12">
-            <div class="lg:col-span-5">
-                <span class="label-sm text-tertiary/55">07 — Contact</span>
+    {{-- ───────────── Contact call-to-action ───────────── --}}
+    <section id="contact" class="scroll-mt-20 bg-primary text-tertiary">
+        <div class="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 py-16 md:flex-row md:items-end md:justify-between md:px-9 md:py-20">
+            <div>
+                <span class="label-sm text-tertiary/70">07 — Contact</span>
                 <h2 class="mt-4 font-display text-5xl uppercase leading-none md:text-6xl">Let’s talk laundry.</h2>
-                <p class="mt-6 max-w-md text-lg leading-relaxed text-tertiary/75">Planning a centralised laundry hub, upgrading a hotel or hospital operation, or building a retail laundry brand? Start the conversation here.</p>
+                <p class="mt-5 max-w-xl text-lg leading-relaxed text-tertiary/80">Planning a centralised laundry hub, upgrading a hotel or hospital operation, or building a retail laundry brand? Start the conversation here.</p>
             </div>
-            <div class="lg:col-span-7">
-                <livewire:contact-form />
-            </div>
+            <button type="button" @click="$dispatch('open-contact')" class="btn-primary shrink-0 self-start md:self-auto">Send a message <span aria-hidden="true">→</span></button>
         </div>
     </section>
 
     {{-- ───────────── Footer ───────────── --}}
-    <footer class="border-t border-tertiary/10 bg-secondary text-tertiary">
-        <div class="mx-auto flex max-w-[1280px] flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-9">
-            <span class="font-display text-2xl uppercase">Anand Dubey</span>
-            <span class="label-sm text-tertiary/55">Country Head · India &amp; South Asia · JENSEN Group</span>
-            <span class="label-sm text-tertiary/55">© {{ now()->year }}</span>
+    <footer class="bg-secondary text-tertiary">
+        <div class="mx-auto max-w-[1280px] px-4 md:px-9">
+            <div class="grid gap-10 py-14 md:grid-cols-12 md:py-16">
+                <div class="md:col-span-5">
+                    <a href="#top" class="font-display text-3xl uppercase">Anand Dubey</a>
+                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-tertiary/60">Country Head, India &amp; South Asia at JENSEN Group — building India’s modern laundry industry.</p>
+                </div>
+
+                <nav class="md:col-span-3" aria-label="Footer">
+                    <h3 class="label-sm text-tertiary/45">Explore</h3>
+                    <ul class="mt-4 space-y-2.5">
+                        @foreach ([...['Home' => '#top'], ...$navigation] as $label => $href)
+                            <li wire:key="footer-nav-{{ $label }}"><a href="{{ $href }}" class="text-sm text-tertiary/75 transition-colors hover:text-tertiary">{{ $label }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
+
+                <div class="md:col-span-4">
+                    <h3 class="label-sm text-tertiary/45">Connect</h3>
+                    <ul class="mt-4 space-y-2.5">
+                        <li><button type="button" @click="$dispatch('open-contact')" class="text-sm text-tertiary/75 transition-colors hover:text-tertiary">Send a message</button></li>
+                        <li>
+                            <a href="https://www.jensen-group.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-tertiary/75 transition-colors hover:text-tertiary">
+                                JENSEN Group
+                                <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3 border-t border-tertiary/10 py-6 text-sm text-tertiary/50 sm:flex-row sm:items-center sm:justify-between">
+                <span>© {{ now()->year }} Anand Dubey. All rights reserved.</span>
+                <a href="#top" class="inline-flex items-center gap-1.5 transition-colors hover:text-tertiary">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
         </div>
     </footer>
+
+    {{-- ───────────── Contact popup (Livewire form) ───────────── --}}
+    <div
+        x-data="{ show: false }"
+        x-on:open-contact.window="show = true"
+        x-on:keydown.escape.window="show = false"
+        x-show="show"
+        x-cloak
+        class="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-dialog-title"
+    >
+        <div
+            x-show="show"
+            x-transition.opacity.duration.300ms
+            @click="show = false"
+            class="absolute inset-0 bg-secondary/70 backdrop-blur-sm"
+        ></div>
+
+        <div
+            x-show="show"
+            x-trap.noscroll="show"
+            x-transition:enter="transition duration-300 ease-out"
+            x-transition:enter-start="opacity-0 translate-y-6 sm:scale-95"
+            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave="transition duration-200 ease-in"
+            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave-end="opacity-0 translate-y-6 sm:scale-95"
+            class="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-surface text-on-surface sm:rounded-lg"
+        >
+            <div class="flex items-start justify-between gap-6 px-6 pt-6 md:px-10 md:pt-10">
+                <div>
+                    <span class="label-sm text-primary">Get in touch</span>
+                    <h2 id="contact-dialog-title" class="mt-2 font-display text-4xl uppercase leading-none md:text-5xl">Let’s talk laundry.</h2>
+                </div>
+                <button type="button" @click="show = false" class="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:bg-neutral" aria-label="Close">
+                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+            </div>
+
+            <livewire:contact-form />
+        </div>
+    </div>
 </div>

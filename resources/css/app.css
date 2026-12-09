@@ -7,9 +7,9 @@
  * Design tokens from lonelyplanet.com-design.md ("Lonely Planet Modern").
  * Proprietary faces are mapped to the closest open Google Fonts:
  *   American Grotesk Compressed -> Anton
- *   ABC Arizona Flare           -> Fraunces
+ *   ABC Arizona Flare           -> Inter Tight (sans-serif only)
  *   American Grotesk / ABC Monument Grotesk -> Inter Tight
- *   ABC Monument Grotesk Mono   -> DM Mono
+ *   ABC Monument Grotesk Mono   -> Inter Tight (sans-serif only)
  */
 @theme {
     --color-primary: #0046ba;
@@ -24,8 +24,8 @@
 
     --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-    --font-serif: 'Fraunces', Georgia, serif;
-    --font-mono: 'DM Mono', ui-monospace, monospace;
+    --font-serif: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
 
     --text-display: 88px;
     --text-display--line-height: 1;
@@ -113,4 +113,10 @@
     .animate-marquee {
         animation: none;
     }
+}
+
+/* Editorial headings that used the serif face now use Inter Tight; give them a little more weight. */
+.font-serif {
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
