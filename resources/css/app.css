@@ -42,6 +42,17 @@
     --text-headline-sm--line-height: 1.25;
     --text-body-lg: 19px;
     --text-body-lg--line-height: 1.6;
+
+    --animate-marquee: marquee 45s linear infinite;
+
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
 }
 
 @layer base {

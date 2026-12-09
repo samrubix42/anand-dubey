@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\Profile;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -68,18 +69,22 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
         return [
             'navigation' => [
                 'About' => '#about',
+                'Story' => '#story',
                 'Career' => '#career',
                 'Impact' => '#impact',
                 'JENSEN' => '#jensen',
+                'Gallery' => '#gallery',
                 'Media' => '#media',
             ],
 
             'footerLinks' => [
                 'Home' => '#top',
                 'About' => '#about',
+                'Story' => '#story',
                 'Career' => '#career',
                 'Impact' => '#impact',
                 'JENSEN' => '#jensen',
+                'Gallery' => '#gallery',
                 'Awards' => '#awards',
                 'Media' => '#media',
             ],
@@ -97,6 +102,7 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
                 'Current role' => 'Country Head · JENSEN Group',
                 'Previously' => 'Country Manager · Alliance Laundry',
                 'Territory' => 'India · Nepal · Bhutan · South Asia',
+                'Hometown' => 'Purebadal, Bhadohi (Uttar Pradesh)',
             ],
 
             'expertise' => [
@@ -109,7 +115,8 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
             'chapters' => $this->chapters(),
 
             'journey' => [
-                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'Built commercial foundations at Godrej & Boyce and KOHLER in channel and market expansion.'],
+                ['when' => '1991', 'title' => 'Jawahar Navodaya Vidyalaya', 'body' => 'The first student from his region to qualify for JNV.'],
+                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'The first MBA in his community, then built commercial foundations at Godrej & Boyce and KOHLER in channel and market expansion.'],
                 ['when' => '2014', 'title' => 'First employee in India', 'body' => 'Joined Alliance Laundry Systems as its first India hire, later leading India, Nepal, and Bhutan.'],
                 ['when' => '2015', 'title' => 'Washeteria opens', 'body' => 'Partnered with ADD Laundry to launch one of India’s earliest self-service laundromats in Navi Mumbai.'],
                 ['when' => '2016', 'title' => 'UClean and franchising', 'body' => 'Supplied machinery and technical backing with Arunabh Sinha and Franchise India for UClean’s launch.'],
@@ -166,16 +173,11 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
                 ],
             ],
 
-            'awards' => [
-                ['year' => '2026', 'title' => 'Global Icon of the Indian Laundry', 'by' => 'Press profile · Karostartup & The Eastern Herald', 'body' => 'Profiled for shaping India’s commercial and retail laundry ecosystem — from early self-service laundromats and franchise expansion to industrial automation at JENSEN.', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry'],
-            ],
-
-            'media' => [
-                ['type' => 'Interview', 'outlet' => 'Clean India Journal', 'date' => 'Nov 2025', 'title' => 'JENSEN: Taking charge of the sustainable commercial laundry growth in India', 'url' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/'],
-                ['type' => 'Profile', 'outlet' => 'The Eastern Herald', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://easternherald.com/2026/07/23/anand-dubey-global-icon-of-the-indian-laundry/'],
-                ['type' => 'Profile', 'outlet' => 'Karostartup', 'date' => '2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry'],
-                ['type' => 'Profile', 'outlet' => 'Today News Standard', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.todaynewsstandard.co.in/2026/07/anand-dubey-global-icon-of-indian_084139137.html'],
-            ],
+            'story' => Profile::story(),
+            'gallery' => Profile::gallery(),
+            'albums' => Profile::galleryAlbums(),
+            'awards' => Profile::awards(),
+            'media' => Profile::media(),
         ];
     }
 };

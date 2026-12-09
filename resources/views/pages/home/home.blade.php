@@ -1,65 +1,5 @@
 <div class="overflow-x-clip">
-    {{-- ───────────── Navigation (with scroll-spy) ───────────── --}}
-    <header
-        x-data="{
-            scrolled: false,
-            open: false,
-            active: '',
-            sections: @js(array_map(fn ($href) => ltrim($href, '#'), array_values($navigation))),
-            update() {
-                this.scrolled = window.scrollY > 8;
-                this.active = '';
-                for (const id of this.sections) {
-                    const el = document.getElementById(id);
-                    if (el && el.getBoundingClientRect().top <= 140) this.active = id;
-                }
-            }
-        }"
-        x-init="update()"
-        @scroll.window.throttle.80ms="update()"
-        :class="scrolled || open ? '!border-border' : ''"
-        class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-neutral/85 text-secondary backdrop-blur-md transition-colors duration-300"
-    >
-        <nav class="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-[72px] md:px-8">
-            <a href="#top" class="text-lg font-semibold tracking-tight">Anand Dubey<span class="text-primary">.</span></a>
-
-            <ul class="hidden items-center gap-1 md:flex">
-                @foreach ($navigation as $label => $href)
-                    <li wire:key="nav-{{ $label }}">
-                        <a
-                            href="{{ $href }}"
-                            :class="active === '{{ ltrim($href, '#') }}' ? 'bg-secondary/[0.06] text-secondary' : 'text-secondary/60 hover:text-secondary'"
-                            class="rounded-full px-4 py-2 text-[15px] transition-colors"
-                        >{{ $label }}</a>
-                    </li>
-                @endforeach
-            </ul>
-
-            <button type="button" @click="$dispatch('open-contact')" class="btn-primary !hidden !h-10 !px-5 !text-sm md:!inline-flex">Get in touch</button>
-
-            <button type="button" class="flex size-10 items-center justify-center rounded-full border border-border md:hidden" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
-                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-                    <path x-show="!open" d="M4 8h16M4 16h16" />
-                    <path x-show="open" x-cloak d="M6 6l12 12M18 6L6 18" />
-                </svg>
-            </button>
-        </nav>
-
-        <div x-show="open" x-cloak x-collapse class="border-t border-border md:hidden">
-            <ul class="flex flex-col px-5 py-4">
-                @foreach ($navigation as $label => $href)
-                    <li wire:key="mobile-nav-{{ $label }}">
-                        <a href="{{ $href }}" @click="open = false" class="flex items-center justify-between py-3 text-xl font-medium tracking-tight">
-                            {{ $label }} <span class="text-stone" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                @endforeach
-                <li class="pt-3">
-                    <button type="button" @click="open = false; $dispatch('open-contact')" class="btn-primary w-full justify-center">Get in touch</button>
-                </li>
-            </ul>
-        </div>
-    </header>
+    @include('partials.site.header')
 
     <main>
         {{-- ───────────── Hero: copy left, transparent cutout portrait right ───────────── --}}
@@ -137,50 +77,16 @@
         </section>
 
         {{-- ───────────── About ───────────── --}}
-        <section id="about" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-            <header class="max-w-3xl">
-                <p class="label-sm text-primary">01 · About</p>
-                <h2 class="font-serif mt-4 text-[30px] leading-[1.2] md:text-[40px]">A business leader who helped turn laundry into an organised industry in India.</h2>
-            </header>
+        @include('partials.about', ['label' => '01 · About'])
 
-            <div class="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">
-                <div class="space-y-5 text-lg leading-relaxed text-secondary/70">
-                    <p>Anand Dubey is widely recognised for modernizing India’s commercial and retail laundry sector.</p>
-                    <p>After an MBA and roles at Godrej &amp; Boyce and KOHLER, he became Alliance Laundry Systems’ first employee in India in 2014 and spent eleven years building its dealer networks and the retail franchise model.</p>
-                    <p>Since June 2025 he has led JENSEN Group in India and South Asia, focused on industrial and large on-premise laundry for healthcare, hospitality and industrial customers.</p>
-                </div>
-
-                <div>
-                    <h3 class="label-sm pb-4 text-stone">At a glance</h3>
-                    <dl class="grid gap-x-10 sm:grid-cols-2">
-                        @foreach ($facts as $label => $value)
-                            <div
-                                wire:key="fact-{{ $loop->index }}"
-                                @class(['border-t border-border py-4', 'sm:col-span-2' => $loop->last && count($facts) % 2 === 1])
-                            >
-                                <dt class="text-sm text-stone">{{ $label }}</dt>
-                                <dd class="mt-1 font-medium">{{ $value }}</dd>
-                            </div>
-                        @endforeach
-                    </dl>
-                </div>
-            </div>
-
-            <div class="mt-16 flex flex-col gap-4 border-t border-border pt-8 md:flex-row md:items-center md:gap-10">
-                <span class="label-sm shrink-0 text-stone">Worked with</span>
-                <ul class="flex flex-wrap gap-x-8 gap-y-2">
-                    @foreach ($brands as $brand)
-                        <li wire:key="brand-{{ $loop->index }}" class="text-[15px] font-medium text-secondary/45">{{ $brand }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
+        {{-- ───────────── Story (CEO India Magazine cover story) ───────────── --}}
+        @include('partials.story', ['label' => '02 · Story'])
 
         {{-- ───────────── Expertise ───────────── --}}
         <section class="border-y border-border bg-surface">
             <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
                 <div class="max-w-2xl">
-                    <p class="label-sm text-primary">02 · Expertise</p>
+                    <p class="label-sm text-primary">03 · Expertise</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">What he brings</h2>
                     <p class="mt-4 text-secondary/60">Skills built at multinationals and sharpened over two decades in commercial laundry.</p>
                 </div>
@@ -201,7 +107,7 @@
         <section id="career" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
             <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div class="max-w-2xl">
-                    <p class="label-sm text-primary">03 · Career</p>
+                    <p class="label-sm text-primary">04 · Career</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Three chapters</h2>
                 </div>
                 <p class="max-w-xs text-sm text-secondary/60">Tap a chapter to see the role, what it involved and what came of it.</p>
@@ -215,7 +121,7 @@
             <div class="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
                 <div class="lg:col-span-4">
                     <div class="lg:sticky lg:top-28">
-                        <p class="label-sm text-primary">04 · Journey</p>
+                        <p class="label-sm text-primary">05 · Journey</p>
                         <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">From one laundromat to a national industry.</h2>
                         <p class="mt-5 text-secondary/60">Key moments, year by year.</p>
                     </div>
@@ -256,7 +162,7 @@
             <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
                 <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                     <div class="lg:col-span-6">
-                        <p class="label-sm text-primary">05 · Impact</p>
+                        <p class="label-sm text-primary">06 · Impact</p>
                         <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">Laying the foundations of organised retail laundry.</h2>
                         <p class="mt-4 max-w-xl text-body-lg text-tertiary/70">From India’s earliest self-service laundromats to nationwide franchise chains, helping move commercial garment care into modern, standardised retail outlets.</p>
                     </div>
@@ -316,7 +222,7 @@
         <section id="jensen" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28" x-data="{ sector: 'hospitality' }">
             <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
                 <div class="lg:col-span-6">
-                    <p class="label-sm text-primary">06 · JENSEN today</p>
+                    <p class="label-sm text-primary">07 · JENSEN today</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Industrial laundry, done right</h2>
                     <p class="mt-4 max-w-xl text-body-lg text-secondary/65">At JENSEN, his aim is to help hotels, hospitals, and institutions adopt automation, energy efficiency, and water conservation without compromising profitability.</p>
                 </div>
@@ -398,27 +304,32 @@
 
         {{-- ───────────── Awards & recognition ───────────── --}}
         <section id="awards" class="scroll-mt-20 border-t border-border bg-surface">
-            <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-12">
-                <div class="lg:col-span-4">
-                    <p class="label-sm text-primary">07 · Awards</p>
+            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
+                <div class="max-w-2xl">
+                    <p class="label-sm text-primary">08 · Awards</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Recognition</h2>
                     <p class="mt-4 text-secondary/60">Acknowledgement of his contribution to India’s laundry industry.</p>
                 </div>
 
-                <ul @class(['grid gap-4 lg:col-span-8', 'md:grid-cols-2' => count($awards) > 1])>
+                <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($awards as $index => $award)
-                        <li wire:key="award-{{ $index }}" class="flex gap-5 rounded-xl border border-border p-6 md:p-8">
-                            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary" aria-hidden="true">
-                                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" /><path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1" /></svg>
-                            </span>
-                            <div>
-                                <span class="text-sm font-medium text-primary">{{ $award['year'] }}</span>
-                                <h3 class="mt-1 text-xl font-semibold tracking-tight">{{ $award['title'] }}</h3>
+                        <li wire:key="award-{{ $index }}" class="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-secondary/30">
+                            <div class="aspect-[4/3] overflow-hidden bg-neutral">
+                                <img
+                                    src="{{ asset($award['image']) }}"
+                                    alt="{{ $award['imageAlt'] }}"
+                                    loading="lazy"
+                                    class="size-full object-cover {{ $award['imagePosition'] }} transition-transform duration-500 group-hover:scale-[1.03]"
+                                >
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <p class="label-sm text-primary">{{ $award['year'] }}</p>
+                                <h3 class="mt-2 text-xl font-semibold tracking-tight">{{ $award['title'] }}</h3>
                                 <p class="mt-1 text-sm text-stone">{{ $award['by'] }}</p>
                                 <p class="mt-3 leading-relaxed text-secondary/65">{{ $award['body'] }}</p>
                                 @if ($award['url'])
-                                    <a href="{{ $award['url'] }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary">
-                                        Read the feature
+                                    <a href="{{ $award['url'] }}" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium transition-colors hover:text-primary">
+                                        {{ $award['linkLabel'] }}
                                         <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
                                     </a>
                                 @endif
@@ -429,33 +340,11 @@
             </div>
         </section>
 
-        {{-- ───────────── Media ───────────── --}}
-        <section id="media" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-            <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                <div class="max-w-2xl">
-                    <p class="label-sm text-primary">08 · Media</p>
-                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">In the press</h2>
-                </div>
-                <p class="max-w-xs text-sm text-secondary/60">Interviews and features. Each opens in a new tab.</p>
-            </div>
+        {{-- ───────────── Gallery (auto-playing carousel) ───────────── --}}
+        @include('partials.gallery', ['label' => '09 · Gallery'])
 
-            <ul class="mt-12 divide-y divide-border border-y border-border">
-                @foreach ($media as $index => $item)
-                    <li wire:key="media-{{ $index }}">
-                        <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer" class="group grid gap-2 py-6 transition-colors md:grid-cols-[180px_1fr_auto] md:items-center md:gap-8">
-                            <span class="text-sm">
-                                <span class="font-medium text-secondary">{{ $item['outlet'] }}</span>
-                                <span class="block text-stone">{{ $item['type'] }} · {{ $item['date'] }}</span>
-                            </span>
-                            <span class="text-lg font-medium tracking-tight transition-colors group-hover:text-primary md:text-xl">{{ $item['title'] }}</span>
-                            <span class="hidden size-10 items-center justify-center rounded-full border border-border transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-tertiary md:flex" aria-hidden="true">
-                                <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3 4 12" /></svg>
-                            </span>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </section>
+        {{-- ───────────── Media (auto-sliding press strip) ───────────── --}}
+        @include('partials.media-slider', ['label' => '10 · Media'])
 
         {{-- ───────────── Vision + contact call-to-action ───────────── --}}
         <section id="contact" class="scroll-mt-20 px-5 pb-20 md:px-8 md:pb-28">
@@ -470,98 +359,7 @@
         </section>
     </main>
 
-    {{-- ───────────── Footer ───────────── --}}
-    <footer class="bg-secondary text-tertiary">
-        <div class="mx-auto max-w-[1200px] px-5 md:px-8">
-            <div class="grid gap-12 py-16 md:grid-cols-12 md:gap-8">
-                <div class="md:col-span-5">
-                    <a href="#top" class="text-xl font-semibold tracking-tight">Anand Dubey<span class="text-primary">.</span></a>
-                    <p class="mt-3 max-w-xs text-sm leading-relaxed text-tertiary/50">Country Head, India &amp; South Asia at JENSEN Group building India’s modern laundry industry.</p>
-                </div>
+    @include('partials.site.footer')
 
-                <nav class="md:col-span-4" aria-label="Footer">
-                    <h3 class="text-sm font-medium text-tertiary">Explore</h3>
-                    <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
-                        @foreach ($footerLinks as $label => $href)
-                            <li wire:key="footer-nav-{{ $label }}"><a href="{{ $href }}" class="text-sm text-tertiary/55 transition-colors hover:text-primary">{{ $label }}</a></li>
-                        @endforeach
-                    </ul>
-                </nav>
-
-                <div class="md:col-span-3">
-                    <h3 class="text-sm font-medium text-tertiary">Connect</h3>
-                    <ul class="mt-4 space-y-2.5">
-                        <li><button type="button" @click="$dispatch('open-contact')" class="text-sm text-tertiary/55 transition-colors hover:text-primary">Send a message</button></li>
-                        @foreach ([
-                            'LinkedIn' => 'https://www.linkedin.com/in/anand-dubey-829aa7148/',
-                            'JENSEN Group' => 'https://www.jensen-group.com',
-                            'Interview' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/',
-                        ] as $label => $url)
-                            <li wire:key="footer-link-{{ $loop->index }}">
-                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-tertiary/55 transition-colors hover:text-primary">
-                                    {{ $label }}
-                                    <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
-
-            <div class="flex flex-col gap-3 border-t border-tertiary/10 py-6 text-[13px] text-tertiary/40 sm:flex-row sm:items-center sm:justify-between">
-                <span>© {{ now()->year }} Anand Dubey</span>
-                <a href="#top" class="transition-colors hover:text-tertiary">Back to top ↑</a>
-            </div>
-        </div>
-    </footer>
-
-    {{-- ───────────── Contact popup (Livewire form) ───────────── --}}
-    <div
-        x-data="{ show: false }"
-        x-on:open-contact.window="show = true"
-        x-on:keydown.escape.window="show = false"
-        x-show="show"
-        x-cloak
-        class="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="contact-dialog-title"
-    >
-        <div x-show="show" x-transition.opacity.duration.300ms @click="show = false" class="absolute inset-0 bg-secondary/60 backdrop-blur-sm"></div>
-
-        <div
-            x-data="{ atTop: true }"
-            x-init="$watch('show', value => { if (value) { $nextTick(() => { $refs.modalBody.scrollTop = 0; atTop = true; }); } })"
-            x-show="show"
-            x-trap.noscroll="show"
-            x-transition:enter="transition duration-300 ease-out"
-            x-transition:enter-start="opacity-0 translate-y-6 sm:scale-95"
-            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-            x-transition:leave="transition duration-200 ease-in"
-            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-            x-transition:leave-end="opacity-0 translate-y-6 sm:scale-95"
-            class="relative flex max-h-[90svh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-border bg-surface text-on-surface shadow-2xl sm:rounded-2xl"
-        >
-            <div
-                :class="atTop ? 'border-transparent' : 'border-border shadow-[0_4px_16px_-8px_rgba(28,25,23,0.08)]'"
-                class="flex shrink-0 items-start justify-between gap-6 border-b bg-surface px-6 pt-6 pb-4 transition-[border-color,box-shadow] duration-200 md:px-10 md:pt-8 md:pb-5"
-            >
-                <div>
-                    <span class="label-sm text-primary">Get in touch</span>
-                    <h2 id="contact-dialog-title" class="mt-2 font-display text-4xl uppercase leading-none md:text-5xl">Let’s talk laundry<span class="text-primary">.</span></h2>
-                </div>
-                <button type="button" @click="show = false" class="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:border-secondary" aria-label="Close">
-                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                </button>
-            </div>
-
-            <div
-                x-ref="modalBody"
-                @scroll="atTop = $el.scrollTop <= 4"
-                class="modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth"
-            >
-                <livewire:contact-form />
-            </div>
-        </div>
-    </div>
+    @include('partials.site.contact-modal')
 </div>

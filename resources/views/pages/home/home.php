@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\Profile;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -11,26 +12,18 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
     public function with(): array
     {
         return [
-            'navigation' => ['About' => '#about', 'Career' => '#career', 'Impact' => '#impact', 'JENSEN' => '#jensen', 'Media' => '#media'],
+            'pageUrl' => route('home'),
+            'homeUrl' => route('home'),
+            'navigation' => Profile::navigation(),
+            'footerLinks' => Profile::footerLinks(),
 
-            'footerLinks' => ['Home' => '#top', 'About' => '#about', 'Career' => '#career', 'Journey' => '#journey', 'Impact' => '#impact', 'JENSEN' => '#jensen', 'Awards' => '#awards', 'Media' => '#media'],
+            'story' => Profile::story(),
+            'gallery' => Profile::gallery(),
+            'albums' => Profile::galleryAlbums(),
+            'awards' => Profile::awards(),
+            'media' => Profile::media(),
 
-            /*
-             * Only verified recognition belongs here. Add formal awards as
-             * ['year' => '', 'title' => '', 'by' => '', 'body' => '', 'url' => null].
-             */
-            'awards' => [
-                ['year' => '2026', 'title' => 'Global Icon of the Indian Laundry', 'by' => 'Press profile · Karostartup & The Eastern Herald', 'body' => 'Profiled for shaping India’s commercial and retail laundry ecosystem — from early self-service laundromats and franchise expansion to industrial automation at JENSEN.', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry'],
-            ],
-
-            'media' => [
-                ['type' => 'Interview', 'outlet' => 'Clean India Journal', 'date' => 'Nov 2025', 'title' => 'JENSEN: Taking charge of the sustainable commercial laundry growth in India', 'url' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/'],
-                ['type' => 'Profile', 'outlet' => 'The Eastern Herald', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://easternherald.com/2026/07/23/anand-dubey-global-icon-of-the-indian-laundry/'],
-                ['type' => 'Profile', 'outlet' => 'Karostartup', 'date' => '2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry'],
-                ['type' => 'Profile', 'outlet' => 'Today News Standard', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.todaynewsstandard.co.in/2026/07/anand-dubey-global-icon-of-indian_084139137.html'],
-            ],
-
-            'brands' => ['Godrej & Boyce', 'KOHLER', 'Alliance Laundry Systems', 'Speed Queen', 'UClean', 'JENSEN Group'],
+            'brands' => Profile::brands(),
 
             'stats' => [
                 ['value' => 20, 'suffix' => '+', 'label' => 'Years in commercial & industrial laundry'],
@@ -39,15 +32,7 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
                 ['value' => 9, 'suffix' => '', 'label' => 'JENSEN tunnel washers running in India'],
             ],
 
-            'facts' => [
-                'Current role' => 'Country Head, India & South Asia',
-                'Company' => 'JENSEN Group (since June 2025)',
-                'Previously' => 'Country Manager, Alliance Laundry Systems (2014–2025)',
-                'Experience' => '20+ years in commercial & industrial laundry',
-                'Territory' => 'India · Nepal · Bhutan · South Asia',
-                'Education' => 'MBA',
-                'Core focus' => 'Industrial & large on-premise laundry (OPL)',
-            ],
+            'facts' => Profile::facts(),
 
             'expertise' => [
                 ['title' => 'Business development', 'body' => 'Opening new markets and turning early conversations into enduring commercial partnerships.'],
@@ -57,7 +42,8 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
             ],
 
             'journey' => [
-                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'Built commercial foundations at Godrej & Boyce and KOHLER across business development, channel strategy, and market expansion.'],
+                ['when' => '1991', 'title' => 'First from his region at JNV', 'body' => 'Became the first student from his region in Bhadohi, Uttar Pradesh, to qualify for Jawahar Navodaya Vidyalaya.'],
+                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'The first MBA graduate from his community, he spent nearly a decade at Godrej & Boyce and KOHLER across business development, channel strategy and market expansion.'],
                 ['when' => '2014', 'title' => 'First employee in India', 'body' => 'Joined Alliance Laundry Systems as its first India hire, later serving as Country Manager for India, Nepal, and Bhutan.'],
                 ['when' => '2015', 'title' => 'Washeteria opens', 'body' => 'Partnered with ADD Laundry to launch Washeteria in Kharghar, Navi Mumbai — one of India’s earliest self-service laundromats.'],
                 ['when' => '2016', 'title' => 'UClean and the franchise model', 'body' => 'Collaborated with Arunabh Sinha and Franchise India to supply commercial equipment and technical backing for UClean’s launch.'],

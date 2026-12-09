@@ -221,12 +221,14 @@
             </div>
         </section>
 
+        @include('partials.story', ['label' => '02 · Roots'])
+
         {{-- ───────────── 02 · Expertise: Sticky Intro + Architectural 2×2 Matrix ───────────── --}}
         <section class="border-y border-border bg-surface py-20 md:py-28">
             <div class="mx-auto grid max-w-[1200px] gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
                 <div class="lg:col-span-4">
                     <div class="lg:sticky lg:top-28">
-                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">02 · Capabilities</p>
+                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">03 · Capabilities</p>
                         <h2 class="mt-4 text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-secondary md:text-[42px]">
                             What he brings to the table.
                         </h2>
@@ -257,7 +259,7 @@
         <section id="career" class="scroll-mt-20 bg-neutral py-20 md:py-28">
             <div class="mx-auto max-w-[1200px] px-5 md:px-8">
                 <div class="mx-auto max-w-2xl text-center">
-                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">03 · Career</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">04 · Career</p>
                     <h2 class="mt-3 text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-secondary md:text-[46px]">Three chapters</h2>
                     <p class="mt-3 text-base font-light text-secondary/65">Select a stage along the timeline to view the mandate and outcomes.</p>
                 </div>
@@ -309,7 +311,7 @@
                 <article class="relative mt-8 rounded-lg border border-border bg-surface p-6 md:p-10" role="tabpanel">
                     <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
                         <div class="lg:col-span-6">
-                            <span class="inline-flex rounded-full bg-neutral px-3 py-1 text-xs text-secondary">{{ $activeChapter['location'] }}</span>
+                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{{ $activeChapter['location'] }}</p>
                             <h3 class="mt-4 text-2xl font-normal leading-snug text-secondary md:text-[32px]">{{ $activeChapter['role'] }}</h3>
                             <p class="mt-1 text-sm text-stone">{{ $activeChapter['company'] }} · {{ $activeChapter['period'] }}</p>
                             <p class="mt-5 text-base font-light leading-[1.75] text-secondary/75">{{ $activeChapter['summary'] }}</p>
@@ -357,7 +359,7 @@
         <section id="impact" class="scroll-mt-20 bg-secondary py-20 text-tertiary md:py-28">
             <div class="mx-auto grid max-w-[1200px] gap-12 px-5 md:px-8 lg:grid-cols-12 lg:items-start lg:gap-14">
                 <div class="lg:col-span-5">
-                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">04 · Impact</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">05 · Impact</p>
                     <h2 class="mt-4 text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-tertiary md:text-[44px]">
                         Laying the foundations of organised retail laundry.
                     </h2>
@@ -426,7 +428,7 @@
                 <div class="overflow-hidden rounded-lg border border-border bg-neutral/40 lg:grid lg:grid-cols-12">
                     <div class="flex flex-col justify-between p-6 md:p-10 lg:col-span-6">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">05 · JENSEN today</p>
+                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">06 · JENSEN today</p>
                             <h2 class="mt-3 text-[32px] font-normal leading-[1.15] tracking-[-0.015em] text-secondary md:text-[42px]">
                                 Industrial laundry, done right.
                             </h2>
@@ -511,10 +513,10 @@
             </div>
         </section>
 
-        {{-- ───────────── 06 · Speaking & Recognition + 07 · Press Card Grid ───────────── --}}
-        <section id="media" class="scroll-mt-20 bg-neutral py-20 md:py-28">
+        {{-- ───────────── 07 · Speaking & Recognition ───────────── --}}
+        <section id="awards" class="scroll-mt-20 bg-neutral py-20 md:py-28">
             <div class="mx-auto max-w-[1200px] px-5 md:px-8">
-                <div id="awards" class="scroll-mt-24 overflow-hidden rounded-lg border border-border bg-surface lg:grid lg:grid-cols-12">
+                <div class="overflow-hidden rounded-lg border border-border bg-surface lg:grid lg:grid-cols-12">
                     <div class="lg:col-span-6">
                         <img
                             src="{{ asset('images/home2-speaking.webp') }}"
@@ -527,63 +529,41 @@
                     </div>
 
                     <div class="flex flex-col justify-center p-6 md:p-10 lg:col-span-6">
-                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">06 · Recognition</p>
-                        @foreach ($awards as $index => $award)
-                            <div wire:key="h2-award-{{ $index }}" class="mt-4">
-                                <span class="inline-flex rounded-full border border-border bg-neutral px-3 py-1 text-xs text-secondary">{{ $award['year'] }}</span>
-                                <h2 class="mt-4 text-[28px] font-normal leading-tight text-secondary md:text-[36px]">{{ $award['title'] }}</h2>
-                                <p class="mt-1.5 text-sm text-stone">{{ $award['by'] }}</p>
-                                <p class="mt-4 text-base font-light leading-[1.75] text-secondary/70">{{ $award['body'] }}</p>
-                                @if ($award['url'])
-                                    <a href="{{ $award['url'] }}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex h-10 items-center gap-2 rounded-[4px] border border-border px-4 text-sm font-normal text-secondary transition-colors hover:border-secondary">
-                                        Read the feature <span aria-hidden="true">→</span>
-                                    </a>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-
-                <div class="mt-20">
-                    <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">07 · Media</p>
-                            <h2 class="mt-2 text-[28px] font-normal text-secondary md:text-[38px]">In the press</h2>
-                        </div>
-                        <p class="text-sm font-light text-stone">Interviews and editorial features.</p>
-                    </div>
-
-                    <div class="mt-8 grid gap-4 md:grid-cols-2">
-                        @foreach ($media as $index => $item)
-                            <a
-                                wire:key="h2-media-{{ $index }}"
-                                href="{{ $item['url'] }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="group flex flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-secondary/40"
-                            >
-                                <div>
-                                    <div class="flex items-center justify-between gap-3">
-                                        <span class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{{ $item['outlet'] }}</span>
-                                        <span class="rounded-full bg-neutral px-2.5 py-0.5 text-[11px] text-stone">{{ $item['type'] }} · {{ $item['date'] }}</span>
+                        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">07 · Recognition</p>
+                        <h2 class="mt-3 text-[28px] font-normal leading-tight text-secondary md:text-[36px]">Speaking &amp; recognition</h2>
+                        <ul class="mt-6 divide-y divide-border border-t border-border">
+                            @foreach ($awards as $index => $award)
+                                <li wire:key="h2-award-{{ $index }}" class="flex gap-4 py-5">
+                                    <img
+                                        src="{{ asset($award['image']) }}"
+                                        alt="{{ $award['imageAlt'] }}"
+                                        loading="lazy"
+                                        class="size-16 shrink-0 rounded-md object-cover {{ $award['imagePosition'] }} md:size-20"
+                                    >
+                                    <div class="min-w-0">
+                                    <p class="text-xs text-stone"><span class="font-semibold uppercase tracking-[0.12em] text-primary">{{ $award['year'] }}</span> · {{ $award['by'] }}</p>
+                                    <h3 class="mt-2 text-lg font-normal leading-snug text-secondary">{{ $award['title'] }}</h3>
+                                    <p class="mt-1.5 text-sm font-light leading-[1.7] text-secondary/70">{{ $award['body'] }}</p>
+                                    @if ($award['url'])
+                                        <a href="{{ $award['url'] }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-primary">
+                                            {{ $award['linkLabel'] }} <span aria-hidden="true">→</span>
+                                        </a>
+                                    @endif
                                     </div>
-                                    <h3 class="mt-4 text-lg font-normal leading-snug text-secondary transition-colors group-hover:text-primary">
-                                        {{ $item['title'] }}
-                                    </h3>
-                                </div>
-
-                                <span class="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-secondary/70 transition-colors group-hover:text-primary">
-                                    Read article <span aria-hidden="true">→</span>
-                                </span>
-                            </a>
-                        @endforeach
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
+        @include('partials.gallery', ['label' => '08 · Gallery'])
+
+        @include('partials.media-slider', ['label' => '09 · Media'])
+
         {{-- ───────────── Vision & Contact CTA ───────────── --}}
-        <section id="contact" class="scroll-mt-20 bg-neutral px-5 pb-20 md:px-8 md:pb-24">
+        <section id="contact" class="scroll-mt-20 bg-neutral px-5 py-20 md:px-8 md:py-24">
             <div class="mx-auto max-w-[1200px] rounded-lg bg-secondary px-6 py-14 text-tertiary md:px-14 md:py-18">
                 <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">The vision</p>
                 <p class="font-warikoo-display mt-4 max-w-3xl text-3xl font-normal leading-tight tracking-tight md:text-[46px]">

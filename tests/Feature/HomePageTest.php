@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Log;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
@@ -31,6 +32,43 @@ class HomePageTest extends TestCase
             ->assertSee('id="media"', false)
             ->assertSee('In the press')
             ->assertSee('linkedin.com/in/anand-dubey-829aa7148', false);
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function homePageVariants(): array
+    {
+        return ['home' => ['/'], 'home2' => ['/home2']];
+    }
+
+    #[DataProvider('homePageVariants')]
+    public function test_home_pages_render_story_gallery_and_media_slider(string $path): void
+    {
+        $this->get($path)
+            ->assertOk()
+            ->assertSee('id="story"', false)
+            ->assertSee('id="gallery"', false)
+            ->assertSee('id="media"', false)
+            ->assertSee('Purebadal')
+            ->assertSee('Sansaadhan')
+            ->assertSee('iim-udaipur-01.webp', false)
+            ->assertSee('images/gallery/ceo-india-magazine-cover.webp', false)
+            ->assertSee('media/ceo-india-magazine-anand-dubey.pdf', false);
+    }
+
+    public function test_about_page_renders_about_and_contact_sections(): void
+    {
+        $this->get('/about')
+            ->assertOk()
+            ->assertSeeLivewire('pages::about')
+            ->assertSeeLivewire('contact-form')
+            ->assertSee('About Anand Dubey')
+            ->assertSee('id="about"', false)
+            ->assertSee('id="contact"', false)
+            ->assertSee('At a glance')
+            ->assertSee('Purebadal, Bhadohi')
+            ->assertSee('Get in touch');
     }
 
     public function test_career_timeline_switches_chapters(): void
