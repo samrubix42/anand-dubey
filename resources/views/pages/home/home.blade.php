@@ -17,8 +17,8 @@
         }"
         x-init="update()"
         @scroll.window.throttle.80ms="update()"
-        :class="scrolled || open ? 'border-border' : 'border-transparent'"
-        class="fixed inset-x-0 top-0 z-50 border-b bg-neutral/85 text-secondary backdrop-blur-md transition-colors duration-300"
+        :class="scrolled || open ? '!border-border' : ''"
+        class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-neutral/85 text-secondary backdrop-blur-md transition-colors duration-300"
     >
         <nav class="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-[72px] md:px-8">
             <a href="#top" class="text-lg font-semibold tracking-tight">Anand Dubey<span class="text-primary">.</span></a>
@@ -62,18 +62,21 @@
     </header>
 
     <main>
-        {{-- ───────────── Hero: copy left, photo right ───────────── --}}
+        {{-- ───────────── Hero: copy left, transparent cutout portrait right ───────────── --}}
         <section id="top" class="border-b border-border" x-data="{ ready: false }" x-init="setTimeout(() => ready = true, 60)">
             <div class="mx-auto grid max-w-[1200px] items-end gap-8 px-5 pt-24 md:px-8 md:pt-28 lg:grid-cols-12 lg:gap-12">
                 <div class="lg:col-span-7 lg:self-center lg:pb-16">
-                    <p class="label-sm text-stone">Country Head · India &amp; South Asia · JENSEN Group</p>
+                    <p class="label-sm inline-flex items-center gap-2 text-stone">
+                        <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                        Country Head · India &amp; South Asia · JENSEN Group
+                    </p>
 
                     <h1 class="mt-5 font-display text-[clamp(2.75rem,5.6vw,5.25rem)] uppercase leading-[0.95] text-secondary">
                         Building India’s<br>laundry industry<span class="text-primary">.</span>
                     </h1>
 
-                    <p class="mt-6 max-w-[34rem] text-body-lg text-secondary/65">
-                        Two decades in the sector — from India’s earliest self-service laundromats and the retail franchise boom to automated tunnel washers for hotels, hospitals and Indian Railways.
+                    <p class="mt-6 max-w-[34rem] text-body-lg text-secondary/70">
+                        Two decades shaping commercial and industrial laundry across India from pioneering self-service laundromats and retail franchises to automated tunnel washers for hotels, hospitals, and Indian Railways.
                     </p>
 
                     <div class="mt-9 flex flex-wrap items-center gap-3">
@@ -85,12 +88,12 @@
                 <div class="lg:col-span-5">
                     <img
                         src="{{ asset('images/anand-dubey.webp') }}"
-                        alt="Anand Dubey speaking at an industry event"
-                        width="1100"
-                        height="1366"
+                        alt="Anand Dubey, Country Head for India and South Asia at JENSEN Group"
+                        width="864"
+                        height="1152"
                         fetchpriority="high"
-                        class="mx-auto block h-auto max-h-[min(70svh,620px)] w-auto transition duration-700 ease-out lg:ml-auto lg:mr-0"
-                        :class="ready ? 'opacity-100' : 'opacity-0'"
+                        class="mx-auto block h-auto max-h-[min(74svh,640px)] w-auto transition duration-700 ease-out lg:ml-auto lg:mr-0"
+                        :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'"
                     >
                 </div>
             </div>
@@ -135,36 +138,32 @@
 
         {{-- ───────────── About ───────────── --}}
         <section id="about" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-            <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
-                <div class="lg:col-span-7">
-                    <p class="label-sm text-primary">01 · About</p>
-                    <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">A business leader who helped turn laundry into an organised industry in India.</h2>
-                    <div class="mt-7 space-y-5 text-body-lg text-secondary/65">
-                        <p>Anand Dubey is widely recognised for modernizing India’s commercial and retail laundry sector. After an MBA and roles at Godrej &amp; Boyce and KOHLER, he became Alliance Laundry Systems’ first employee in India in 2014 and spent eleven years building its dealer networks and the retail franchise model.</p>
-                        <p>Since June 2025 he has been Country Head for India and South Asia at JENSEN Group, focused on industrial and large on-premise laundry for healthcare, hospitality and industrial customers.</p>
-                    </div>
+            <header class="max-w-3xl">
+                <p class="label-sm text-primary">01 · About</p>
+                <h2 class="font-serif mt-4 text-[30px] leading-[1.2] md:text-[40px]">A business leader who helped turn laundry into an organised industry in India.</h2>
+            </header>
 
-                    <figure class="mt-10 border-l-2 border-primary pl-6">
-                        <blockquote class="text-xl font-medium leading-snug tracking-tight md:text-2xl">“We bring best laundry technology and global best practices tailored to India’s unique needs.”</blockquote>
-                        <figcaption class="mt-3 text-sm text-stone">
-                            Anand Dubey, in <a href="https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/" target="_blank" rel="noopener noreferrer" class="underline decoration-stone/50 underline-offset-4 transition-colors hover:text-secondary">Clean India Journal</a>, Nov 2025
-                        </figcaption>
-                    </figure>
+            <div class="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">
+                <div class="space-y-5 text-lg leading-relaxed text-secondary/70">
+                    <p>Anand Dubey is widely recognised for modernizing India’s commercial and retail laundry sector.</p>
+                    <p>After an MBA and roles at Godrej &amp; Boyce and KOHLER, he became Alliance Laundry Systems’ first employee in India in 2014 and spent eleven years building its dealer networks and the retail franchise model.</p>
+                    <p>Since June 2025 he has led JENSEN Group in India and South Asia, focused on industrial and large on-premise laundry for healthcare, hospitality and industrial customers.</p>
                 </div>
 
-                <aside class="lg:col-span-5">
-                    <div class="card p-6 md:p-8 lg:sticky lg:top-28">
-                        <h3 class="label-sm text-stone">At a glance</h3>
-                        <dl class="mt-3 divide-y divide-border">
-                            @foreach ($facts as $label => $value)
-                                <div wire:key="fact-{{ $loop->index }}" class="grid grid-cols-[120px_1fr] gap-4 py-3.5">
-                                    <dt class="text-sm text-stone">{{ $label }}</dt>
-                                    <dd class="text-[15px] font-medium">{{ $value }}</dd>
-                                </div>
-                            @endforeach
-                        </dl>
-                    </div>
-                </aside>
+                <div>
+                    <h3 class="label-sm pb-4 text-stone">At a glance</h3>
+                    <dl class="grid gap-x-10 sm:grid-cols-2">
+                        @foreach ($facts as $label => $value)
+                            <div
+                                wire:key="fact-{{ $loop->index }}"
+                                @class(['border-t border-border py-4', 'sm:col-span-2' => $loop->last && count($facts) % 2 === 1])
+                            >
+                                <dt class="text-sm text-stone">{{ $label }}</dt>
+                                <dd class="mt-1 font-medium">{{ $value }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </div>
             </div>
 
             <div class="mt-16 flex flex-col gap-4 border-t border-border pt-8 md:flex-row md:items-center md:gap-10">
@@ -255,9 +254,23 @@
         {{-- ───────────── Impact ───────────── --}}
         <section id="impact" class="scroll-mt-20 bg-secondary text-tertiary">
             <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
-                <div class="max-w-2xl">
-                    <p class="label-sm text-primary">05 · Impact</p>
-                    <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">Laying the foundations of organised retail laundry.</h2>
+                <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+                    <div class="lg:col-span-6">
+                        <p class="label-sm text-primary">05 · Impact</p>
+                        <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">Laying the foundations of organised retail laundry.</h2>
+                        <p class="mt-4 max-w-xl text-body-lg text-tertiary/70">From India’s earliest self-service laundromats to nationwide franchise chains, helping move commercial garment care into modern, standardised retail outlets.</p>
+                    </div>
+
+                    <figure class="overflow-hidden rounded-2xl border border-tertiary/15 bg-secondary lg:col-span-6">
+                        <img
+                            src="{{ asset('images/impact-retail.webp') }}"
+                            alt="Modern organised commercial retail laundry interior with stainless-steel washers and neatly folded white towels"
+                            width="1248"
+                            height="832"
+                            loading="lazy"
+                            class="block aspect-[3/2] w-full object-cover"
+                        >
+                    </figure>
                 </div>
 
                 <ol class="mt-12 grid gap-4 md:grid-cols-3">
@@ -288,7 +301,7 @@
 
                     <div>
                         <p class="text-sm font-medium text-stone">The franchise model he helped enable</p>
-                        <p class="mt-4 leading-relaxed text-tertiary/70">UClean’s launch helped prove organised retail laundry could work as a franchise — paving the way for a wave of national chains.</p>
+                        <p class="mt-4 leading-relaxed text-tertiary/70">UClean’s launch helped prove organised retail laundry could work as a franchise paving the way for a wave of national chains.</p>
                         <ul class="mt-4 flex flex-wrap gap-2">
                             @foreach ($franchises as $franchise)
                                 <li wire:key="franchise-{{ $loop->index }}" class="rounded-full border border-tertiary/15 px-4 py-1.5 text-sm">{{ $franchise }}</li>
@@ -301,10 +314,23 @@
 
         {{-- ───────────── JENSEN today ───────────── --}}
         <section id="jensen" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28" x-data="{ sector: 'hospitality' }">
-            <div class="max-w-2xl">
-                <p class="label-sm text-primary">06 · JENSEN today</p>
-                <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Industrial laundry, done right</h2>
-                <p class="mt-4 text-body-lg text-secondary/65">At JENSEN, his aim is to help customers adopt automation, energy efficiency and water conservation — without compromising profitability.</p>
+            <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <div class="lg:col-span-6">
+                    <p class="label-sm text-primary">06 · JENSEN today</p>
+                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Industrial laundry, done right</h2>
+                    <p class="mt-4 max-w-xl text-body-lg text-secondary/65">At JENSEN, his aim is to help hotels, hospitals, and institutions adopt automation, energy efficiency, and water conservation without compromising profitability.</p>
+                </div>
+
+                <figure class="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm lg:col-span-6">
+                    <img
+                        src="{{ asset('images/jensen-industrial.webp') }}"
+                        alt="Automated industrial tunnel washer and flatwork ironer line processing crisp white linens"
+                        width="1248"
+                        height="832"
+                        loading="lazy"
+                        class="block aspect-[3/2] w-full object-cover"
+                    >
+                </figure>
             </div>
 
             {{-- Priorities --}}
@@ -372,14 +398,14 @@
 
         {{-- ───────────── Awards & recognition ───────────── --}}
         <section id="awards" class="scroll-mt-20 border-t border-border bg-surface">
-            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
-                <div class="max-w-2xl">
+            <div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-12">
+                <div class="lg:col-span-4">
                     <p class="label-sm text-primary">07 · Awards</p>
                     <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Recognition</h2>
                     <p class="mt-4 text-secondary/60">Acknowledgement of his contribution to India’s laundry industry.</p>
                 </div>
 
-                <ul @class(['mt-12 grid gap-4', 'md:grid-cols-2' => count($awards) > 1, 'max-w-3xl' => count($awards) === 1])>
+                <ul @class(['grid gap-4 lg:col-span-8', 'md:grid-cols-2' => count($awards) > 1])>
                     @foreach ($awards as $index => $award)
                         <li wire:key="award-{{ $index }}" class="flex gap-5 rounded-xl border border-border p-6 md:p-8">
                             <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary" aria-hidden="true">
@@ -445,34 +471,34 @@
     </main>
 
     {{-- ───────────── Footer ───────────── --}}
-    <footer class="border-t border-border">
+    <footer class="bg-secondary text-tertiary">
         <div class="mx-auto max-w-[1200px] px-5 md:px-8">
-            <div class="grid gap-10 py-14 md:grid-cols-12">
+            <div class="grid gap-12 py-16 md:grid-cols-12 md:gap-8">
                 <div class="md:col-span-5">
                     <a href="#top" class="text-xl font-semibold tracking-tight">Anand Dubey<span class="text-primary">.</span></a>
-                    <p class="mt-3 max-w-sm text-sm leading-relaxed text-secondary/60">Country Head, India &amp; South Asia at JENSEN Group — building India’s modern laundry industry.</p>
+                    <p class="mt-3 max-w-xs text-sm leading-relaxed text-tertiary/50">Country Head, India &amp; South Asia at JENSEN Group building India’s modern laundry industry.</p>
                 </div>
 
-                <nav class="md:col-span-3" aria-label="Footer">
-                    <h3 class="label-sm text-stone">Explore</h3>
-                    <ul class="mt-4 space-y-2.5">
+                <nav class="md:col-span-4" aria-label="Footer">
+                    <h3 class="text-sm font-medium text-tertiary">Explore</h3>
+                    <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
                         @foreach ($footerLinks as $label => $href)
-                            <li wire:key="footer-nav-{{ $label }}"><a href="{{ $href }}" class="text-sm text-secondary/70 transition-colors hover:text-primary">{{ $label }}</a></li>
+                            <li wire:key="footer-nav-{{ $label }}"><a href="{{ $href }}" class="text-sm text-tertiary/55 transition-colors hover:text-primary">{{ $label }}</a></li>
                         @endforeach
                     </ul>
                 </nav>
 
-                <div class="md:col-span-4">
-                    <h3 class="label-sm text-stone">Connect</h3>
+                <div class="md:col-span-3">
+                    <h3 class="text-sm font-medium text-tertiary">Connect</h3>
                     <ul class="mt-4 space-y-2.5">
-                        <li><button type="button" @click="$dispatch('open-contact')" class="text-sm text-secondary/70 transition-colors hover:text-primary">Send a message</button></li>
+                        <li><button type="button" @click="$dispatch('open-contact')" class="text-sm text-tertiary/55 transition-colors hover:text-primary">Send a message</button></li>
                         @foreach ([
                             'LinkedIn' => 'https://www.linkedin.com/in/anand-dubey-829aa7148/',
                             'JENSEN Group' => 'https://www.jensen-group.com',
-                            'Clean India Journal interview' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/',
+                            'Interview' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/',
                         ] as $label => $url)
                             <li wire:key="footer-link-{{ $loop->index }}">
-                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-secondary/70 transition-colors hover:text-primary">
+                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-tertiary/55 transition-colors hover:text-primary">
                                     {{ $label }}
                                     <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
                                 </a>
@@ -482,9 +508,9 @@
                 </div>
             </div>
 
-            <div class="flex flex-col gap-3 border-t border-border py-6 text-sm text-stone sm:flex-row sm:items-center sm:justify-between">
-                <span>© {{ now()->year }} Anand Dubey. All rights reserved.</span>
-                <a href="#top" class="inline-flex items-center gap-1.5 transition-colors hover:text-secondary">Back to top <span aria-hidden="true">↑</span></a>
+            <div class="flex flex-col gap-3 border-t border-tertiary/10 py-6 text-[13px] text-tertiary/40 sm:flex-row sm:items-center sm:justify-between">
+                <span>© {{ now()->year }} Anand Dubey</span>
+                <a href="#top" class="transition-colors hover:text-tertiary">Back to top ↑</a>
             </div>
         </div>
     </footer>
@@ -504,6 +530,8 @@
         <div x-show="show" x-transition.opacity.duration.300ms @click="show = false" class="absolute inset-0 bg-secondary/60 backdrop-blur-sm"></div>
 
         <div
+            x-data="{ atTop: true }"
+            x-init="$watch('show', value => { if (value) { $nextTick(() => { $refs.modalBody.scrollTop = 0; atTop = true; }); } })"
             x-show="show"
             x-trap.noscroll="show"
             x-transition:enter="transition duration-300 ease-out"
@@ -512,9 +540,12 @@
             x-transition:leave="transition duration-200 ease-in"
             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
             x-transition:leave-end="opacity-0 translate-y-6 sm:scale-95"
-            class="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-surface text-on-surface sm:rounded-2xl"
+            class="relative flex max-h-[90svh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-border bg-surface text-on-surface shadow-2xl sm:rounded-2xl"
         >
-            <div class="flex items-start justify-between gap-6 px-6 pt-6 md:px-10 md:pt-10">
+            <div
+                :class="atTop ? 'border-transparent' : 'border-border shadow-[0_4px_16px_-8px_rgba(28,25,23,0.08)]'"
+                class="flex shrink-0 items-start justify-between gap-6 border-b bg-surface px-6 pt-6 pb-4 transition-[border-color,box-shadow] duration-200 md:px-10 md:pt-8 md:pb-5"
+            >
                 <div>
                     <span class="label-sm text-primary">Get in touch</span>
                     <h2 id="contact-dialog-title" class="mt-2 font-display text-4xl uppercase leading-none md:text-5xl">Let’s talk laundry<span class="text-primary">.</span></h2>
@@ -524,7 +555,13 @@
                 </button>
             </div>
 
-            <livewire:contact-form />
+            <div
+                x-ref="modalBody"
+                @scroll="atTop = $el.scrollTop <= 4"
+                class="modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth"
+            >
+                <livewire:contact-form />
+            </div>
         </div>
     </div>
 </div>

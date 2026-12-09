@@ -11,7 +11,7 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
     public function with(): array
     {
         return [
-            'navigation' => ['About' => '#about', 'Awards' => '#awards', 'Media' => '#media', 'Contact' => '#contact'],
+            'navigation' => ['About' => '#about', 'Career' => '#career', 'Impact' => '#impact', 'JENSEN' => '#jensen', 'Media' => '#media'],
 
             'footerLinks' => ['Home' => '#top', 'About' => '#about', 'Career' => '#career', 'Journey' => '#journey', 'Impact' => '#impact', 'JENSEN' => '#jensen', 'Awards' => '#awards', 'Media' => '#media'],
 
@@ -20,7 +20,7 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
              * ['year' => '', 'title' => '', 'by' => '', 'body' => '', 'url' => null].
              */
             'awards' => [
-                ['year' => '2026', 'title' => 'Global Icon of the Indian Laundry', 'by' => 'Press profile · Karostartup & The Eastern Herald', 'body' => 'Profiled for his role in building India’s commercial and retail laundry ecosystem — from early laundromats and the franchise boom to industrial laundry at JENSEN.', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry'],
+                ['year' => '2026', 'title' => 'Global Icon of the Indian Laundry', 'by' => 'Press profile · Karostartup & The Eastern Herald', 'body' => 'Profiled for shaping India’s commercial and retail laundry ecosystem — from early self-service laundromats and franchise expansion to industrial automation at JENSEN.', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry'],
             ],
 
             'media' => [
@@ -33,39 +33,38 @@ new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class ext
             'brands' => ['Godrej & Boyce', 'KOHLER', 'Alliance Laundry Systems', 'Speed Queen', 'UClean', 'JENSEN Group'],
 
             'stats' => [
-                ['value' => 20, 'suffix' => '+', 'label' => 'Years of industry experience'],
-                ['value' => 11, 'suffix' => '', 'label' => 'Years building Alliance Laundry Systems in India'],
+                ['value' => 20, 'suffix' => '+', 'label' => 'Years in commercial & industrial laundry'],
+                ['value' => 11, 'suffix' => '', 'label' => 'Years leading Alliance Laundry Systems India'],
                 ['value' => 5000, 'suffix' => '+', 'label' => 'Speed Queen-equipped retail stores'],
                 ['value' => 9, 'suffix' => '', 'label' => 'JENSEN tunnel washers running in India'],
             ],
 
             'facts' => [
                 'Current role' => 'Country Head, India & South Asia',
-                'Company' => 'JENSEN Group',
-                'At JENSEN since' => 'June 2025',
+                'Company' => 'JENSEN Group (since June 2025)',
                 'Previously' => 'Country Manager, Alliance Laundry Systems (2014–2025)',
-                'Experience' => 'Two decades in the sector',
-                'Region' => 'India · Nepal · Bhutan · South Asia',
+                'Experience' => '20+ years in commercial & industrial laundry',
+                'Territory' => 'India · Nepal · Bhutan · South Asia',
                 'Education' => 'MBA',
-                'Focus today' => 'Industrial & on-premise laundry (OPL)',
+                'Core focus' => 'Industrial & large on-premise laundry (OPL)',
             ],
 
             'expertise' => [
-                ['title' => 'Business development', 'body' => 'Opening new markets and turning first conversations into long-term commercial partnerships.'],
-                ['title' => 'Channel & dealer networks', 'body' => 'Building the dealer ecosystems that let a new industry reach customers across a region.'],
-                ['title' => 'Market expansion', 'body' => 'Taking commercial laundry from a handful of outlets to a nationwide retail footprint.'],
-                ['title' => 'Industrial laundry systems', 'body' => 'Specifying automated, water- and energy-efficient lines for hotels, hospitals and institutions.'],
+                ['title' => 'Business development', 'body' => 'Opening new markets and turning early conversations into enduring commercial partnerships.'],
+                ['title' => 'Channel & dealer networks', 'body' => 'Building regional dealer ecosystems that scale service and machinery distribution nationwide.'],
+                ['title' => 'Market expansion', 'body' => 'Growing organised commercial laundry from pioneer outlets into a national retail category.'],
+                ['title' => 'Industrial laundry systems', 'body' => 'Delivering automated, water- and energy-efficient lines for hotels, hospitals, and institutions.'],
             ],
 
             'journey' => [
-                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'Joins Godrej & Boyce and later KOHLER, building expertise in business development, channel management and market expansion.'],
-                ['when' => '2014', 'title' => 'First employee in India', 'body' => 'Joins Alliance Laundry Systems as its very first employee in India, later serving as Country Manager for India, Nepal and Bhutan.'],
-                ['when' => '2015', 'title' => 'Washeteria opens', 'body' => 'Partners with ADD Laundry to launch Washeteria in Kharghar, Navi Mumbai — widely considered one of India’s earliest self-service laundromats.'],
-                ['when' => '2016', 'title' => 'UClean and the franchise model', 'body' => 'Works with Arunabh Sinha and Franchise India to supply machinery and technical backing for UClean’s launch.'],
-                ['when' => 'Pre-pandemic', 'title' => '~1,000 stores', 'body' => 'Organised retail laundry, powered by Speed Queen commercial machines, reaches roughly a thousand outlets.'],
-                ['when' => 'Post-pandemic', 'title' => '5,000+ stores', 'body' => 'Guides a rapid scale-up as retail laundry outlets grow five-fold across the country.'],
-                ['when' => 'June 2025', 'title' => 'Joins JENSEN Group', 'body' => 'After eleven years at Alliance Laundry Systems, becomes Country Head for India and South Asia at a global leader in heavy-duty, automated laundry systems.'],
-                ['when' => 'Today', 'title' => 'Industrial laundry at scale', 'body' => 'Nine JENSEN tunnel washers now process linen across India — including four lines for Indian Railways.'],
+                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'Built commercial foundations at Godrej & Boyce and KOHLER across business development, channel strategy, and market expansion.'],
+                ['when' => '2014', 'title' => 'First employee in India', 'body' => 'Joined Alliance Laundry Systems as its first India hire, later serving as Country Manager for India, Nepal, and Bhutan.'],
+                ['when' => '2015', 'title' => 'Washeteria opens', 'body' => 'Partnered with ADD Laundry to launch Washeteria in Kharghar, Navi Mumbai — one of India’s earliest self-service laundromats.'],
+                ['when' => '2016', 'title' => 'UClean and the franchise model', 'body' => 'Collaborated with Arunabh Sinha and Franchise India to supply commercial equipment and technical backing for UClean’s launch.'],
+                ['when' => 'Pre-pandemic', 'title' => '~1,000 retail stores', 'body' => 'Organised retail laundry, powered by Speed Queen commercial washers, reached roughly a thousand outlets nationwide.'],
+                ['when' => 'Post-pandemic', 'title' => '5,000+ retail stores', 'body' => 'Guided a five-fold expansion as organised retail laundry franchises scaled rapidly across metro and emerging cities.'],
+                ['when' => 'June 2025', 'title' => 'Joins JENSEN Group', 'body' => 'Appointed Country Head for India and South Asia at JENSEN Group to lead heavy-duty, automated industrial laundry growth.'],
+                ['when' => 'Today', 'title' => 'Industrial laundry at scale', 'body' => 'Nine JENSEN tunnel washers operate across India — including four continuous processing lines for Indian Railways.'],
             ],
 
             'milestones' => [

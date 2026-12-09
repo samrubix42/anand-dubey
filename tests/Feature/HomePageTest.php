@@ -21,6 +21,8 @@ class HomePageTest extends TestCase
             ->assertSee('At a glance')
             ->assertSee('TumbleDry')
             ->assertSee('images/anand-dubey.webp')
+            ->assertSee('images/impact-retail.webp')
+            ->assertSee('images/jensen-industrial.webp')
             ->assertSee('contact-dialog-title')
             ->assertSee('Back to top')
             ->assertSee('Joins JENSEN Group')

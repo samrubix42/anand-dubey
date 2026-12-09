@@ -1,46 +1,3 @@
-<?php
-
-use Illuminate\Support\Facades\Log;
-use Livewire\Attributes\Validate;
-use Livewire\Component;
-
-new class extends Component
-{
-    #[Validate('required|string|max:120')]
-    public string $name = '';
-
-    #[Validate('required|email|max:190')]
-    public string $email = '';
-
-    #[Validate('nullable|string|max:160')]
-    public string $organisation = '';
-
-    #[Validate('required|in:hospitality,healthcare,institutional,retail,other')]
-    public string $topic = 'hospitality';
-
-    #[Validate('required|string|min:10|max:2000')]
-    public string $message = '';
-
-    public bool $sent = false;
-
-    public function send(): void
-    {
-        $enquiry = $this->validate();
-
-        Log::info('Website enquiry received', $enquiry);
-
-        $this->reset('name', 'email', 'organisation', 'message');
-        $this->topic = 'hospitality';
-        $this->sent = true;
-    }
-
-    public function startOver(): void
-    {
-        $this->sent = false;
-    }
-};
-?>
-
 <div>
     @if ($sent)
         <div
@@ -54,7 +11,7 @@ new class extends Component
             <button type="button" wire:click="startOver" class="btn-primary mt-8">Send another message</button>
         </div>
     @else
-        <form wire:submit="send" class="rounded-lg bg-surface p-6 text-on-surface md:p-10" novalidate>
+        <form wire:submit="send" class="bg-surface px-6 pt-2 pb-6 text-on-surface md:px-10 md:pt-3 md:pb-8" novalidate>
             <div class="grid gap-5 md:grid-cols-2">
                 <label class="block">
                     <span class="label-sm text-on-surface/70">Name</span>
@@ -90,7 +47,7 @@ new class extends Component
 
             <label class="mt-6 block">
                 <span class="label-sm text-on-surface/70">Message</span>
-                <textarea wire:model.blur="message" rows="5" class="input mt-2 resize-y"></textarea>
+                <textarea wire:model.blur="message" rows="4" class="input mt-2 resize-y"></textarea>
                 @error('message') <span class="mt-1 block text-sm text-error">{{ $message }}</span> @enderror
             </label>
 
