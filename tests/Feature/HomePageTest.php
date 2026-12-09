@@ -22,7 +22,13 @@ class HomePageTest extends TestCase
             ->assertSee('TumbleDry')
             ->assertSee('images/anand-dubey.webp')
             ->assertSee('contact-dialog-title')
-            ->assertSee('Back to top');
+            ->assertSee('Back to top')
+            ->assertSee('Joins JENSEN Group')
+            ->assertSee('Indian Railways')
+            ->assertSee('id="awards"', false)
+            ->assertSee('id="media"', false)
+            ->assertSee('In the press')
+            ->assertSee('linkedin.com/in/anand-dubey-829aa7148', false);
     }
 
     public function test_career_timeline_switches_chapters(): void
