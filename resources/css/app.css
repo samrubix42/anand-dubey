@@ -4,44 +4,49 @@
 @source '../../storage/framework/views/*.php';
 
 /*
- * Palette: Off-White + Charcoal + Orange — minimal, elegant, premium portfolio.
- *   canvas  #FAFAF9  (page background, light text on dark)
- *   ink     #1C1917  (text, dark surfaces, primary buttons)
- *   accent  #EA580C  (used sparingly for emphasis)
- *   stone   #A8A29E  (muted text and lines)
- * Type is sans-serif only: Anton for display headlines, Inter Tight for everything else.
- * Token names are kept stable so the Livewire components pick up the palette.
+ * Design system: Robin Sharma (robinsharma.com-DESIGN.md) — minimal, high-contrast,
+ * editorial personal brand. White shell, near-black ink, a single orange accent
+ * used sparingly. Stolzl is approximated with Jost (geometric sans, light body weights).
+ *   primary   #ff7d1f  (calls to action, key moments)
+ *   charcoal  #404040  (secondary text, hover for primary buttons)
+ *   ink       #111111  (headlines, dark cinematic bands)
+ *   stone     #a7a7a7  (subdued labels)
+ *   border    #e0e0e0  (thin rules)
+ * Token names are kept stable so every page and Livewire component picks up the palette.
  */
 @theme {
-    --color-primary: #ea580c;
-    --color-primary-hover: #c2410c;
-    --color-secondary: #1c1917;
-    --color-tertiary: #fafaf9;
-    --color-neutral: #fafaf9;
+    --color-primary: #ff7d1f;
+    --color-primary-hover: #e86a0d;
+    --color-secondary: #111111;
+    --color-charcoal: #404040;
+    --color-tertiary: #ffffff;
+    --color-neutral: #ffffff;
+    --color-mist: #f6f5f3;
+    --color-sand: #f4f3ef;
     --color-surface: #ffffff;
-    --color-on-surface: #1c1917;
-    --color-error: #dc2626;
-    --color-border: #e7e5e4;
-    --color-muted: #a8a29e;
-    --color-stone: #a8a29e;
+    --color-on-surface: #333333;
+    --color-error: #d64545;
+    --color-border: #e0e0e0;
+    --color-muted: #a7a7a7;
+    --color-stone: #8c8c8c;
 
-    --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-    --font-serif: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Jost', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Jost', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Jost', ui-sans-serif, system-ui, sans-serif;
 
-    --text-display: 88px;
+    --text-display: 104px;
     --text-display--line-height: 1;
     --text-headline-xl: 72px;
-    --text-headline-xl--line-height: 1;
+    --text-headline-xl--line-height: 1.05;
     --text-headline-lg: 56px;
-    --text-headline-lg--line-height: 1.1;
+    --text-headline-lg--line-height: 1.08;
     --text-headline-md: 40px;
-    --text-headline-md--line-height: 1.2;
+    --text-headline-md--line-height: 1.15;
     --text-headline-sm: 26px;
     --text-headline-sm--line-height: 1.25;
-    --text-body-lg: 19px;
-    --text-body-lg--line-height: 1.6;
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 1.65;
 
     --animate-marquee: marquee 45s linear infinite;
 
@@ -71,7 +76,14 @@
     }
 
     body {
-        @apply bg-neutral font-sans text-on-surface antialiased;
+        @apply bg-neutral font-sans font-light text-on-surface antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-normal text-secondary;
     }
 
     ::selection {
@@ -84,41 +96,84 @@
 }
 
 @layer components {
+    /* Pill buttons with compact, letter-spaced uppercase labels (button-primary / -secondary). */
     .btn-primary {
-        @apply inline-flex h-12 items-center gap-2 rounded-full bg-secondary px-6 text-[15px] font-medium text-tertiary transition-colors duration-200 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50;
+        @apply inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-[13px] font-normal uppercase tracking-[0.12em] text-tertiary transition-colors duration-200 hover:bg-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50;
     }
 
     .btn-accent {
-        @apply inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-tertiary transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+        @apply inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-[13px] font-normal uppercase tracking-[0.12em] text-tertiary transition-colors duration-200 hover:bg-tertiary hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 
     .btn-outline {
-        @apply inline-flex h-12 items-center gap-2 rounded-full border border-secondary/20 px-6 text-[15px] font-medium text-secondary transition-colors duration-200 hover:border-secondary hover:bg-secondary hover:text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+        @apply inline-flex h-12 items-center gap-2 rounded-full border border-secondary/25 px-7 text-[13px] font-normal uppercase tracking-[0.12em] text-secondary transition-colors duration-200 hover:border-secondary hover:bg-secondary hover:text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 
-    /* Light outline button for the charcoal sections. */
+    /* Light outline button for dark sections. */
     .btn-secondary {
-        @apply inline-flex h-12 items-center gap-2 rounded-full border border-tertiary/30 px-6 text-[15px] font-medium text-tertiary transition-colors duration-200 hover:bg-tertiary hover:text-secondary;
+        @apply inline-flex h-12 items-center gap-2 rounded-full border border-tertiary/35 px-7 text-[13px] font-normal uppercase tracking-[0.12em] text-tertiary transition-colors duration-200 hover:bg-tertiary hover:text-secondary;
+    }
+
+    /*
+     * Home page only — robinsharma.com look: square uppercase buttons with an arrow,
+     * uppercase black section titles and grey subtitles.
+     */
+    .rs-btn {
+        @apply inline-flex h-12 items-center justify-center gap-3 rounded-none bg-black px-8 text-[15px] font-normal uppercase text-tertiary transition-colors duration-200 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+    }
+
+    .rs-btn-light {
+        @apply inline-flex h-12 items-center justify-center gap-3 rounded-none bg-tertiary px-8 text-[15px] font-normal uppercase text-black transition-colors duration-200 hover:bg-primary hover:text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+    }
+
+    .rs-btn-ghost {
+        @apply inline-flex h-12 items-center justify-center gap-3 rounded-none border border-tertiary/60 px-8 text-[15px] font-normal uppercase text-tertiary transition-colors duration-200 hover:bg-tertiary hover:text-black;
+    }
+
+    .rs-title {
+        @apply text-[32px] font-normal uppercase leading-[1.1] text-black md:text-[44px];
+    }
+
+    .rs-sub {
+        @apply text-lg font-normal leading-snug text-[#9c9c9c] md:text-[22px];
     }
 
     .chip {
-        @apply inline-flex items-center rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-on-surface;
+        @apply inline-flex items-center rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-normal uppercase tracking-[0.1em] text-on-surface;
     }
 
     .label-sm {
-        @apply text-xs font-medium uppercase tracking-[0.14em];
+        @apply text-xs font-normal uppercase tracking-[0.18em];
+    }
+
+    /* Section eyebrow: short orange rule + wide-tracked label. */
+    .eyebrow {
+        @apply inline-flex items-center gap-3 text-xs font-normal uppercase tracking-[0.22em] text-stone;
+    }
+
+    .eyebrow::before {
+        content: '';
+        @apply h-px w-8 bg-primary;
+    }
+
+    .heading-lg {
+        @apply text-[38px] font-normal leading-[1.08] tracking-[-0.02em] text-secondary md:text-headline-lg;
+    }
+
+    .section {
+        @apply mx-auto max-w-[1200px] px-5 py-24 md:px-10 md:py-32 lg:py-[150px];
     }
 
     .card {
-        @apply rounded-xl border border-border bg-surface p-4;
+        @apply rounded-md border border-border bg-surface p-6;
     }
 
     .input {
-        @apply w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-on-surface outline-none transition placeholder:text-stone focus:border-primary focus:ring-2 focus:ring-primary/15;
+        @apply w-full rounded-md border border-border bg-surface px-4 py-3.5 text-base text-on-surface outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/15;
     }
 
     .font-serif {
-        font-weight: 500;
+        font-weight: 400;
         letter-spacing: -0.02em;
     }
 
@@ -134,7 +189,7 @@
     /* Refined thin scrollbar for scrollable dialog panels */
     .modal-scroll {
         scrollbar-width: thin;
-        scrollbar-color: #d6d3d1 transparent;
+        scrollbar-color: #e0e0e0 transparent;
         scrollbar-gutter: stable;
     }
 
@@ -148,12 +203,12 @@
     }
 
     .modal-scroll::-webkit-scrollbar-thumb {
-        background-color: #d6d3d1;
+        background-color: #e0e0e0;
         border-radius: 9999px;
     }
 
     .modal-scroll::-webkit-scrollbar-thumb:hover {
-        background-color: #a8a29e;
+        background-color: #a7a7a7;
     }
 }
 
@@ -163,4 +218,43 @@
         opacity: 1;
         transition: none;
     }
+}
+
+/* Home page: keep anchored sections clear of the sticky two-row header (unlayered so it beats scroll-mt utilities). */
+.home-rs [id] {
+    scroll-margin-top: 5.5rem;
+}
+
+/* Home page: shared gallery block picks up the robinsharma.com title style. */
+.home-rs .eyebrow {
+    display: none;
+}
+
+.home-rs .heading-lg {
+    margin-top: 0;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #000;
+}
+
+/* Home hero headline (ankurwarikoo.com uses DM Sans) and serif press names in the "As featured on" strip. */
+.home-rs .font-hero {
+    font-family: 'DM Sans', 'Jost', ui-sans-serif, system-ui, sans-serif;
+}
+
+.home-rs .font-serif-press {
+    font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+/* Home page gallery: square filter buttons and photos to match the robinsharma.com pattern. */
+.home-rs #gallery [role='tab'],
+.home-rs #gallery [data-slide] {
+    border-radius: 0;
+}
+
+/* Home page gallery: keep faces in frame when tall photos are cropped to 4:3. */
+.home-rs #gallery [data-slide] img {
+    object-position: center 22%;
 }

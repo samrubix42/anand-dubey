@@ -4,7 +4,7 @@
 --}}
 <section
     id="gallery"
-    class="scroll-mt-20 overflow-hidden py-20 md:py-28"
+    class="scroll-mt-20 overflow-hidden py-24 md:py-32 lg:py-[150px]"
     aria-roledescription="carousel"
     aria-label="Photo gallery"
     x-data="{
@@ -43,11 +43,11 @@
     x-init="start()"
     @keydown.escape.window="lightbox = null"
 >
-    <div class="mx-auto max-w-[1200px] px-5 md:px-8">
-        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div class="mx-auto max-w-[1200px] px-5 md:px-10">
+        <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
-                <p class="label-sm text-primary">{{ $label }}</p>
-                <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Gallery</h2>
+                <p class="eyebrow">{{ $label }}</p>
+                <h2 class="heading-lg mt-8">Moments from the field.</h2>
             </div>
 
             <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Albums">
@@ -59,7 +59,7 @@
                         @click="setAlbum('{{ $key }}')"
                         :aria-selected="album === '{{ $key }}'"
                         :class="album === '{{ $key }}' ? '!border-secondary bg-secondary text-tertiary' : 'text-secondary/70 hover:!border-secondary/40'"
-                        class="rounded-full border px-4 py-2 text-sm font-medium transition-colors"
+                        class="rounded-full border px-5 py-2 text-xs uppercase tracking-[0.14em] transition-colors"
                     >{{ $name }}</button>
                 @endforeach
             </div>
@@ -68,7 +68,7 @@
 
     {{-- Track --}}
     <div
-        class="relative mx-auto mt-10 max-w-[1200px] px-5 md:px-8"
+        class="relative mx-auto mt-16 max-w-[1200px] px-5 md:mt-20 md:px-10"
         @mouseenter="paused = true"
         @mouseleave="paused = false"
         @focusin="paused = true"
@@ -81,17 +81,17 @@
             class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
             <template x-for="(item, i) in visible" :key="item.src">
-                <figure data-slide class="group relative shrink-0 basis-[85%] snap-start overflow-hidden rounded-xl bg-border sm:basis-[calc(50%-8px)] lg:basis-[calc(33.333%-11px)]">
+                <figure data-slide class="group relative shrink-0 basis-[85%] snap-start overflow-hidden rounded-md bg-border sm:basis-[calc(50%-8px)] lg:basis-[calc(33.333%-11px)]">
                     <button type="button" class="block w-full cursor-zoom-in" @click="openAt(i)" :aria-label="'Open photo: ' + item.caption">
                         <img :src="item.src" :alt="item.alt" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
                     </button>
-                    <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-secondary/80 to-transparent px-4 pb-4 pt-12 text-sm font-medium text-tertiary" x-text="item.caption"></figcaption>
+                    <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-secondary/80 to-transparent px-4 pb-4 pt-12 text-sm text-tertiary" x-text="item.caption"></figcaption>
                 </figure>
             </template>
         </div>
 
         {{-- Controls --}}
-        <div class="mt-6 flex items-center justify-between gap-6">
+        <div class="mt-8 flex items-center justify-between gap-6">
             <div class="flex flex-wrap gap-1.5" aria-label="Slides">
                 <template x-for="(item, i) in visible" :key="'dot-' + item.src">
                     <button

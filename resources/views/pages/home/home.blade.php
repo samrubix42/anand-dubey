@@ -1,347 +1,168 @@
-<div class="overflow-x-clip">
-    @include('partials.site.header')
+<div class="home-rs overflow-x-clip">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Libre+Baskerville&display=swap">
+
+    @include('partials.site.header-home')
 
     <main>
-        {{-- ───────────── Hero: copy left, transparent cutout portrait right ───────────── --}}
-        <section id="top" class="border-b border-border" x-data="{ ready: false }" x-init="setTimeout(() => ready = true, 60)">
-            <div class="mx-auto grid max-w-[1200px] items-end gap-8 px-5 pt-24 md:px-8 md:pt-28 lg:grid-cols-12 lg:gap-12">
-                <div class="lg:col-span-7 lg:self-center lg:pb-16">
-                    <p class="label-sm inline-flex items-center gap-2 text-stone">
-                        <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-                        Country Head · India &amp; South Asia · JENSEN Group
-                    </p>
+        {{-- ───────────── Hero: full-bleed photo with oversized headline (ankurwarikoo.com style) ───────────── --}}
+        <section id="top" class="relative isolate overflow-hidden bg-black text-tertiary" x-data="{ ready: false }" x-init="setTimeout(() => ready = true, 60)">
+            {{-- Painted immediately (no fade) so it stays a fast LCP; the 1024px file serves phones. Anchored to the top so his head keeps clear space under the header and the bottom-right watermark crops out. --}}
+            <img
+                src="{{ asset('images/home-hero-1920.webp') }}"
+                srcset="{{ asset('images/home-hero-1024.webp') }} 1024w, {{ asset('images/home-hero-1920.webp') }} 1920w"
+                sizes="100vw"
+                alt="Anand Dubey, arms crossed, inside an industrial laundry"
+                width="1920"
+                height="1080"
+                fetchpriority="high"
+                decoding="async"
+                class="absolute inset-0 -z-20 size-full object-cover object-[68%_top]"
+            >
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/10 md:bg-gradient-to-r md:from-black/70 md:via-black/25 md:to-transparent"></div>
 
-                    <h1 class="mt-5 font-display text-[clamp(2.75rem,5.6vw,5.25rem)] uppercase leading-[0.95] text-secondary">
-                        Building India’s<br>laundry industry<span class="text-primary">.</span>
+            <div class="mx-auto flex min-h-[460px] max-w-[1200px] items-end px-5 pb-12 pt-32 md:min-h-[500px] md:items-center md:px-10 md:py-16 lg:min-h-[560px]">
+                <div class="max-w-xl transition duration-1000 ease-out" :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'">
+                    <h1 class="font-hero font-normal lowercase text-tertiary">
+                        <span class="block text-[clamp(2.25rem,4vw,3.5rem)] leading-none tracking-[-0.05em]">laundry is</span>
+                        <span class="block text-[clamp(4rem,8.5vw,6.875rem)] leading-[0.95] tracking-[-0.045em] text-[#eefaff]">an industry</span>
                     </h1>
 
-                    <p class="mt-6 max-w-[34rem] text-body-lg text-secondary/70">
-                        Two decades shaping commercial and industrial laundry across India from pioneering self-service laundromats and retail franchises to automated tunnel washers for hotels, hospitals, and Indian Railways.
-                    </p>
+                    <p class="mt-6 max-w-[26rem] text-lg leading-snug text-tertiary md:text-xl">For 20+ years I’ve helped India turn everyday laundry into an organised, sustainable business.</p>
 
-                    <div class="mt-9 flex flex-wrap items-center gap-3">
-                        <button type="button" @click="$dispatch('open-contact')" class="btn-primary">Get in touch <span aria-hidden="true">→</span></button>
-                        <a href="#about" class="btn-outline">Read his story</a>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <img
-                        src="{{ asset('images/anand-dubey.webp') }}"
-                        alt="Anand Dubey, Country Head for India and South Asia at JENSEN Group"
-                        width="864"
-                        height="1152"
-                        fetchpriority="high"
-                        class="mx-auto block h-auto max-h-[min(74svh,640px)] w-auto transition duration-700 ease-out lg:ml-auto lg:mr-0"
-                        :class="ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'"
-                    >
+                    <p class="mt-8 text-sm uppercase tracking-[5px] text-tertiary/70"> Anand Dubey</p>
                 </div>
             </div>
         </section>
 
-        {{-- ───────────── Key numbers ───────────── --}}
-        <section aria-label="Key numbers" class="border-b border-border bg-surface">
-            <dl class="mx-auto grid max-w-[1200px] grid-cols-2 lg:grid-cols-4">
-                @foreach ($stats as $index => $stat)
-                    <div
-                        wire:key="stat-{{ $index }}"
-                        x-data="{
-                            current: 0,
-                            target: {{ $stat['value'] }},
-                            animate() {
-                                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.current = this.target; return; }
-                                const start = performance.now();
-                                const tick = (now) => {
-                                    const p = Math.min((now - start) / 1400, 1);
-                                    this.current = Math.round(this.target * (1 - Math.pow(1 - p, 3)));
-                                    if (p < 1) requestAnimationFrame(tick);
-                                };
-                                requestAnimationFrame(tick);
-                            }
-                        }"
-                        x-intersect.once="animate()"
-                        @class([
-                            'flex flex-col-reverse gap-2 border-border px-5 py-8 md:px-8 md:py-10',
-                            'border-r' => $index % 2 === 0,
-                            'lg:border-r' => $index < 3,
-                            'border-t lg:border-t-0' => $index >= 2,
-                        ])
-                    >
-                        <dt class="text-sm leading-snug text-stone">{{ $stat['label'] }}</dt>
-                        <dd class="font-display text-5xl leading-none text-secondary md:text-[56px]">
-                            <span x-text="current.toLocaleString('en-IN')">{{ number_format($stat['value']) }}</span><span class="text-primary">{{ $stat['suffix'] }}</span>
-                        </dd>
-                    </div>
-                @endforeach
-            </dl>
-        </section>
-
-        {{-- ───────────── About ───────────── --}}
-        @include('partials.about', ['label' => '01 · About'])
-
-        {{-- ───────────── Story (CEO India Magazine cover story) ───────────── --}}
-        @include('partials.story', ['label' => '02 · Story'])
-
-        {{-- ───────────── Expertise ───────────── --}}
-        <section class="border-y border-border bg-surface">
-            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
-                <div class="max-w-2xl">
-                    <p class="label-sm text-primary">03 · Expertise</p>
-                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">What he brings</h2>
-                    <p class="mt-4 text-secondary/60">Skills built at multinationals and sharpened over two decades in commercial laundry.</p>
-                </div>
-
-                <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($expertise as $index => $item)
-                        <article wire:key="expertise-{{ $index }}" class="group rounded-xl border border-border p-6 transition-colors hover:border-secondary/30">
-                            <span class="flex size-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">{{ $index + 1 }}</span>
-                            <h3 class="mt-6 text-lg font-semibold tracking-tight">{{ $item['title'] }}</h3>
-                            <p class="mt-2 text-[15px] leading-relaxed text-secondary/60">{{ $item['body'] }}</p>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
-        {{-- ───────────── Journey ───────────── --}}
-        <section id="journey" class="scroll-mt-20 border-b border-border bg-surface">
-            <div class="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-                <div class="lg:col-span-4">
-                    <div class="lg:sticky lg:top-28">
-                        <p class="label-sm text-primary">04 · Journey</p>
-                        <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">From one laundromat to a national industry.</h2>
-                        <p class="mt-5 text-secondary/60">Key moments, year by year.</p>
-                    </div>
-                </div>
-
-                <ol
-                    class="relative lg:col-span-8"
-                    x-data="{ progress: 0 }"
-                    @scroll.window.throttle.50ms="
-                        const r = $el.getBoundingClientRect();
-                        progress = Math.min(Math.max((window.innerHeight * 0.6 - r.top) / r.height, 0), 1);
-                    "
-                >
-                    <span aria-hidden="true" class="absolute bottom-2 left-[5px] top-2 w-px bg-border"></span>
-                    <span aria-hidden="true" class="absolute left-[5px] top-2 w-px bg-primary" :style="{ height: `calc((100% - 1rem) * ${progress})` }"></span>
-
-                    @foreach ($journey as $index => $step)
-                        <li
-                            wire:key="journey-{{ $index }}"
-                            x-data="{ v: false }"
-                            x-intersect.once.margin.-15%="v = true"
-                            class="relative grid gap-1 pb-9 pl-10 last:pb-0 sm:grid-cols-[140px_1fr] sm:gap-6"
-                        >
-                            <span aria-hidden="true" class="absolute left-0 top-1.5 size-[11px] rounded-full border border-stone bg-surface transition-colors duration-500" :class="v && '!border-primary !bg-primary'"></span>
-                            <span class="pt-px text-sm font-medium text-primary">{{ $step['when'] }}</span>
-                            <div>
-                                <h3 class="text-lg font-semibold tracking-tight">{{ $step['title'] }}</h3>
-                                <p class="mt-1.5 leading-relaxed text-secondary/60">{{ $step['body'] }}</p>
-                            </div>
-                        </li>
-                    @endforeach
-                </ol>
-            </div>
-        </section>
-
-        {{-- ───────────── Impact ───────────── --}}
-        <section id="impact" class="scroll-mt-20 bg-secondary text-tertiary">
-            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
-                <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-                    <div class="lg:col-span-6">
-                        <p class="label-sm text-primary">05 · Impact</p>
-                        <h2 class="font-serif mt-4 text-[32px] leading-[1.2] md:text-headline-md">Laying the foundations of organised retail laundry.</h2>
-                        <p class="mt-4 max-w-xl text-body-lg text-tertiary/70">From India’s earliest self-service laundromats to nationwide franchise chains, helping move commercial garment care into modern, standardised retail outlets.</p>
-                    </div>
-
-                    <figure class="overflow-hidden rounded-2xl border border-tertiary/15 bg-secondary lg:col-span-6">
-                        <img
-                            src="{{ asset('images/impact-retail.webp') }}"
-                            alt="Modern organised commercial retail laundry interior with stainless-steel washers and neatly folded white towels"
-                            width="1248"
-                            height="832"
-                            loading="lazy"
-                            class="block aspect-[3/2] w-full object-cover"
-                        >
-                    </figure>
-                </div>
-
-                <ol class="mt-12 grid gap-4 md:grid-cols-3">
-                    @foreach ($milestones as $index => $milestone)
-                        <li wire:key="milestone-{{ $index }}" class="flex flex-col rounded-xl border border-tertiary/10 p-6 md:p-7">
-                            <span class="font-display text-5xl leading-none text-primary">{{ $milestone['year'] }}</span>
-                            <h3 class="mt-6 text-lg font-semibold tracking-tight">{{ $milestone['title'] }}</h3>
-                            <p class="mt-1 text-sm text-stone">{{ $milestone['place'] }}</p>
-                            <p class="mt-3 leading-relaxed text-tertiary/70">{{ $milestone['body'] }}</p>
-                        </li>
-                    @endforeach
-                </ol>
-
-                <div class="mt-12 grid gap-10 border-t border-tertiary/10 pt-10 lg:grid-cols-2">
-                    <div x-data="{ v: false }" x-intersect.once="v = true">
-                        <p class="text-sm font-medium text-stone">Speed Queen-equipped retail stores</p>
-                        <div class="mt-4 space-y-3">
-                            @foreach ([['Pre-pandemic', '~1,000', 20, 'bg-stone/40', 0], ['Today', '5,000+', 100, 'bg-primary', 300]] as [$label, $value, $width, $color, $delay])
-                                <div wire:key="bar-{{ $loop->index }}" class="flex items-center gap-4">
-                                    <span class="w-24 shrink-0 text-sm text-stone">{{ $label }}</span>
-                                    <div class="h-9 flex-1 rounded-full bg-tertiary/5">
-                                        <div class="flex h-full items-center justify-end rounded-full pr-4 text-sm font-medium transition-[width] duration-[1500ms] ease-out {{ $color }}" style="transition-delay: {{ $delay }}ms" :style="{ width: (v ? {{ $width }} : 0) + '%' }">{{ $value }}</div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-stone">The franchise model he helped enable</p>
-                        <p class="mt-4 leading-relaxed text-tertiary/70">UClean’s launch helped prove organised retail laundry could work as a franchise paving the way for a wave of national chains.</p>
-                        <ul class="mt-4 flex flex-wrap gap-2">
-                            @foreach ($franchises as $franchise)
-                                <li wire:key="franchise-{{ $loop->index }}" class="rounded-full border border-tertiary/15 px-4 py-1.5 text-sm">{{ $franchise }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        {{-- ───────────── JENSEN today ───────────── --}}
-        <section id="jensen" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 md:px-8 md:py-28" x-data="{ sector: 'hospitality' }">
-            <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-                <div class="lg:col-span-6">
-                    <p class="label-sm text-primary">06 · JENSEN today</p>
-                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Industrial laundry, done right</h2>
-                    <p class="mt-4 max-w-xl text-body-lg text-secondary/65">At JENSEN, his aim is to help hotels, hospitals, and institutions adopt automation, energy efficiency, and water conservation without compromising profitability.</p>
-                </div>
-
-                <figure class="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm lg:col-span-6">
-                    <img
-                        src="{{ asset('images/jensen-industrial.webp') }}"
-                        alt="Automated industrial tunnel washer and flatwork ironer line processing crisp white linens"
-                        width="1248"
-                        height="832"
-                        loading="lazy"
-                        class="block aspect-[3/2] w-full object-cover"
-                    >
-                </figure>
-            </div>
-
-            {{-- Priorities --}}
-            <div class="mt-12 grid gap-4 md:grid-cols-3">
-                @foreach ($priorities as $index => $priority)
-                    <article wire:key="priority-{{ $index }}" class="card p-6 md:p-7">
-                        <span class="label-sm text-primary">Priority {{ $index + 1 }}</span>
-                        <h3 class="mt-3 text-lg font-semibold tracking-tight">{{ $priority['title'] }}</h3>
-                        <p class="mt-2 text-[15px] leading-relaxed text-secondary/60">{{ $priority['body'] }}</p>
-                    </article>
-                @endforeach
-            </div>
-
-            {{-- Sectors --}}
-            <div class="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-12">
-                <div class="lg:col-span-4">
-                    <h3 class="text-xl font-semibold tracking-tight">Sectors served</h3>
-                    <p class="mt-2 text-secondary/60">Choose a sector to see how JENSEN systems help.</p>
-                    <div class="mt-6 flex flex-wrap gap-2 lg:flex-col lg:items-stretch" role="tablist" aria-label="Sectors">
-                        @foreach ($sectors as $key => $sector)
-                            <button
-                                type="button"
-                                role="tab"
-                                wire:key="sector-tab-{{ $key }}"
-                                @click="sector = '{{ $key }}'"
-                                :aria-selected="sector === '{{ $key }}'"
-                                :class="sector === '{{ $key }}' ? 'border-secondary bg-secondary text-tertiary' : 'border-border text-secondary/70 hover:border-secondary/40'"
-                                class="flex items-center justify-between gap-4 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors lg:rounded-xl lg:py-3.5"
-                            >
-                                {{ $sector['label'] }}
-                                <span class="hidden lg:inline" aria-hidden="true">→</span>
-                            </button>
-                        @endforeach
-                    </div>
-                </div>
-
-                <div class="lg:col-span-8">
-                    @foreach ($sectors as $key => $sector)
-                        <article
-                            wire:key="sector-panel-{{ $key }}"
-                            x-show="sector === '{{ $key }}'"
-                            x-transition:enter="transition duration-300 ease-out"
-                            x-transition:enter-start="opacity-0 translate-y-2"
-                            x-transition:enter-end="opacity-100 translate-y-0"
-                            @if (! $loop->first) x-cloak @endif
-                            class="card h-full p-6 md:p-10"
-                            role="tabpanel"
-                        >
-                            <span class="label-sm text-primary">{{ $sector['label'] }}</span>
-                            <h4 class="font-serif mt-3 text-2xl leading-tight md:text-3xl">{{ $sector['title'] }}</h4>
-                            <p class="mt-3 text-secondary/65">{{ $sector['body'] }}</p>
-                            <ul class="mt-6 space-y-3">
-                                @foreach ($sector['points'] as $point)
-                                    <li wire:key="sector-{{ $key }}-point-{{ $loop->index }}" class="flex items-start gap-3">
-                                        <svg class="mt-0.5 size-5 shrink-0 text-primary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" /></svg>
-                                        <span>{{ $point }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
-        {{-- ───────────── Awards & recognition ───────────── --}}
-        <section id="awards" class="scroll-mt-20 border-t border-border bg-surface">
-            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
-                <div class="max-w-2xl">
-                    <p class="label-sm text-primary">07 · Awards</p>
-                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Recognition</h2>
-                    <p class="mt-4 text-secondary/60">Acknowledgement of his contribution to India’s laundry industry.</p>
-                </div>
-
-                <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($awards as $index => $award)
-                        <li wire:key="award-{{ $index }}" class="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-secondary/30">
-                            <div class="aspect-[4/3] overflow-hidden bg-neutral">
-                                <img
-                                    src="{{ asset($award['image']) }}"
-                                    alt="{{ $award['imageAlt'] }}"
-                                    loading="lazy"
-                                    class="size-full object-cover {{ $award['imagePosition'] }} transition-transform duration-500 group-hover:scale-[1.03]"
-                                >
-                            </div>
-                            <div class="flex flex-1 flex-col p-6">
-                                <p class="label-sm text-primary">{{ $award['year'] }}</p>
-                                <h3 class="mt-2 text-xl font-semibold tracking-tight">{{ $award['title'] }}</h3>
-                                <p class="mt-1 text-sm text-stone">{{ $award['by'] }}</p>
-                                <p class="mt-3 leading-relaxed text-secondary/65">{{ $award['body'] }}</p>
-                                @if ($award['url'])
-                                    <a href="{{ $award['url'] }}" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium transition-colors hover:text-primary">
-                                        {{ $award['linkLabel'] }}
-                                        <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
-                                    </a>
-                                @endif
-                            </div>
+        {{-- ───────────── As featured on ───────────── --}}
+        <section aria-label="As featured on" class="bg-[#efefef]">
+            <div class="mx-auto max-w-[1200px] px-5 py-14 text-center md:px-10 md:py-16">
+                <p class="text-sm font-normal uppercase tracking-[0.14em] text-[#666]">As featured on</p>
+                <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+                    @foreach ($press as $item)
+                        <li wire:key="press-{{ $loop->index }}">
+                            <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer" class="font-serif-press text-xl text-[#8a8a8a] transition-colors hover:text-black md:text-[22px]">{{ $item['outlet'] }}</a>
                         </li>
                     @endforeach
                 </ul>
             </div>
         </section>
 
-        {{-- ───────────── Gallery (auto-playing carousel) ───────────── --}}
-        @include('partials.gallery', ['label' => '08 · Gallery'])
+        {{-- ───────────── About: photo left, text right ───────────── --}}
+        <section id="about" class="grid bg-surface lg:grid-cols-2">
+            <div class="relative min-h-[420px] bg-black lg:min-h-[640px]">
+                <img
+                    src="{{ asset('images/gallery/portrait-studio.webp') }}"
+                    alt="Anand Dubey"
+                    width="1005"
+                    height="1421"
+                    loading="lazy"
+                    class="absolute inset-0 size-full object-cover object-top grayscale"
+                >
+            </div>
 
-        {{-- ───────────── Media (auto-sliding press strip) ───────────── --}}
-        @include('partials.media-slider', ['label' => '09 · Media'])
+            <div class="flex items-center px-5 py-20 md:px-16 lg:py-24">
+                <div class="max-w-lg">
+                    <h2 class="rs-title">Anand Dubey</h2>
+                    <p class="rs-sub mt-4">Laundry Expert · Speaker · Industry Builder</p>
 
-        {{-- ───────────── Vision + contact call-to-action ───────────── --}}
-        <section id="contact" class="scroll-mt-20 px-5 pb-20 md:px-8 md:pb-28">
-            <div class="mx-auto max-w-[1200px] rounded-2xl bg-secondary px-6 py-14 text-tertiary md:px-14 md:py-20">
-                <p class="label-sm text-primary">The goal</p>
-                <p class="mt-5 max-w-3xl text-3xl font-medium leading-tight tracking-tight md:text-[44px]">“Make India a benchmark market for sustainable commercial laundry.”</p>
-                <div class="mt-10 flex flex-col gap-6 border-t border-tertiary/10 pt-8 md:flex-row md:items-center md:justify-between">
-                    <p class="max-w-lg text-tertiary/70">Planning a centralised laundry hub, upgrading a hotel or hospital operation, or building a retail laundry brand? Start the conversation.</p>
-                    <button type="button" @click="$dispatch('open-contact')" class="btn-accent shrink-0 self-start md:self-auto">Send a message <span aria-hidden="true">→</span></button>
+                    <div class="mt-8 space-y-5 text-lg leading-relaxed text-black">
+                        <p>For over 20 years, Anand has helped turn laundry in India from roadside ironing into an organised industry  from early self-service laundromats to 5,000+ retail stores.</p>
+                        <p>Today he helps hotels, hospitals and entrepreneurs build laundry that is efficient and sustainable.</p>
+                    </div>
+
+                    <a href="{{ route('about') }}" class="rs-btn mt-10">More about Anand <span aria-hidden="true">➜</span></a>
+
                 </div>
+            </div>
+        </section>
+
+        {{-- ───────────── Expertise ───────────── --}}
+        <section id="expertise" class="bg-sand">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                <h2 class="rs-title">What I Do</h2>
+                <p class="rs-sub mt-4">Commercial, retail and industrial laundry</p>
+
+                <div class="mt-16 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-10">
+                    @foreach ($expertise as $item)
+                        <article wire:key="expertise-{{ $loop->index }}">
+                            <h3 class="text-xl font-normal uppercase text-black">{{ $item['title'] }}</h3>
+                            <p class="mx-auto mt-4 max-w-xs leading-relaxed text-black/70">{{ $item['body'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ───────────── Quote ───────────── --}}
+        <section class="relative isolate overflow-hidden bg-secondary text-tertiary">
+            <img
+                src="{{ asset('images/jensen-industrial.webp') }}"
+                alt=""
+                width="1248"
+                height="832"
+                loading="lazy"
+                class="absolute inset-0 -z-10 size-full object-cover opacity-30"
+            >
+            <figure class="mx-auto max-w-[1000px] px-5 py-28 text-center md:px-10 md:py-40">
+                <blockquote class="text-[28px] font-light leading-[1.3] md:text-[40px]">“{{ $quote }}”</blockquote>
+                <figcaption class="mt-8 text-sm uppercase tracking-[5px] text-tertiary/60">Anand Dubey</figcaption>
+            </figure>
+        </section>
+
+        {{-- ───────────── Press: robinsharma.com "podcast" pattern  beige band, text + square button left, cover right ───────────── --}}
+        <section id="press" class="bg-sand">
+            <div class="mx-auto grid max-w-[1200px] items-center gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-2 lg:gap-20">
+                <div>
+                    <h2 class="rs-title">In The Press</h2>
+                    <p class="rs-sub mt-4">{{ $coverStory['outlet'] }} · Cover Story</p>
+                    <p class="mt-8 max-w-md text-lg leading-relaxed text-black">“{{ $coverStory['title'] }}”  the story of how Anand helped build India’s organised laundry industry.</p>
+                    <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="rs-btn mt-10">Read the cover story <span aria-hidden="true">➜</span></a>
+                </div>
+
+                <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="group mx-auto block w-full max-w-[360px] lg:mr-0">
+                    <img
+                        src="{{ asset($coverStory['image']) }}"
+                        alt="{{ $coverStory['outlet'] }} cover featuring Anand Dubey"
+                        width="1200"
+                        height="1697"
+                        loading="lazy"
+                        class="w-full rounded-lg transition-transform duration-500 group-hover:-translate-y-1"
+                    >
+                </a>
+            </div>
+        </section>
+
+        {{-- ───────────── More press: centred title + simple cards ───────────── --}}
+        <section aria-labelledby="more-press-title" class="bg-surface">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                <h2 id="more-press-title" class="rs-title">Featured Stories</h2>
+                <p class="rs-sub mt-4">Interviews and profiles</p>
+
+                <ul class="mt-16 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($articles as $article)
+                        <li wire:key="article-{{ $loop->index }}">
+                            <a href="{{ $article['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col border border-[#e2e2e2] p-7 transition-colors hover:border-black">
+                                <span class="text-lg font-normal uppercase text-black">{{ $article['outlet'] }}</span>
+                                <span class="mt-1 text-sm text-[#9c9c9c]">{{ $article['date'] }}</span>
+                                <span class="mt-5 leading-relaxed text-black/75">{{ $article['title'] }}</span>
+                                <span class="mt-auto inline-flex items-center gap-2 pt-8 text-[15px] uppercase text-black transition-colors group-hover:text-primary">Read <span aria-hidden="true">➜</span></span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+
+        {{-- ───────────── Gallery ───────────── --}}
+        @include('partials.gallery', ['label' => 'Gallery'])
+
+        {{-- ───────────── Contact ───────────── --}}
+        <section id="contact" class="bg-sand">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                <h2 class="rs-title">Let’s Talk Laundry</h2>
+                <p class="rs-sub mt-4">Planning a laundry business or upgrade? Start here.</p>
+                <button type="button" @click="$dispatch('open-contact')" class="rs-btn mt-10">Get in touch <span aria-hidden="true">➜</span></button>
             </div>
         </section>
     </main>

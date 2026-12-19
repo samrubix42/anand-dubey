@@ -6,11 +6,11 @@
         <meta name="robots" content="noindex, nofollow, noarchive">
 
         <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Anand Dubey — Country Head, India & South Asia at JENSEN Group. Building India’s modern laundry industry.' }}">
+        <meta name="description" content="{{ $description ?? 'Anand Dubey — laundry industry expert with 20+ years building India’s commercial, retail and industrial laundry sector.' }}">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 

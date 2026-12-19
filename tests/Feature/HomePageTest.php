@@ -15,22 +15,33 @@ class HomePageTest extends TestCase
             ->assertOk()
             ->assertSeeLivewire('pages::home')
             ->assertSeeLivewire('contact-form')
-            ->assertSee('JENSEN Group')
-            ->assertSee('Washeteria')
-            ->assertSee('UClean')
-            ->assertSee('At a glance')
-            ->assertSee('TumbleDry')
-            ->assertSee('images/anand-dubey.webp')
-            ->assertSee('images/impact-retail.webp')
-            ->assertSee('images/jensen-industrial.webp')
+            ->assertSee('laundry is')
+            ->assertSee('an industry')
+            ->assertSee('images/home-hero-1920.webp')
+            ->assertSee('images/home-hero-1024.webp')
+            ->assertSee('As featured on')
+            ->assertSee('CEO India Magazine')
+            ->assertSee('What I Do')
+            ->assertSee('id="expertise"', false)
+            ->assertSee('id="press"', false)
+            ->assertSee('In The Press')
+            ->assertSee('The visionary behind India’s laundry revolution')
+            ->assertSee('Read the cover story')
+            ->assertSee('Featured Stories')
+            ->assertSee('id="gallery"', false)
+            ->assertSee('id="contact"', false)
+            ->assertSee('images/gallery/portrait-studio.webp')
             ->assertSee('contact-dialog-title')
-            ->assertSee('Back to top')
-            ->assertSee('Joins JENSEN Group')
-            ->assertSee('Indian Railways')
-            ->assertSee('id="awards"', false)
-            ->assertSee('id="media"', false)
-            ->assertSee('In the press')
-            ->assertSee('linkedin.com/in/anand-dubey-829aa7148', false);
+            ->assertSee('Back to top');
+    }
+
+    public function test_home_page_focuses_on_laundry_expertise_without_highlighting_jensen(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('JENSEN')
+            ->assertDontSee('Jensen')
+            ->assertDontSee('jensen-group.com', false);
     }
 
     /**
@@ -38,7 +49,7 @@ class HomePageTest extends TestCase
      */
     public static function homePageVariants(): array
     {
-        return ['home' => ['/'], 'home2' => ['/home2']];
+        return ['home2' => ['/home2']];
     }
 
     #[DataProvider('homePageVariants')]

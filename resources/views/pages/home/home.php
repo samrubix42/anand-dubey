@@ -4,73 +4,44 @@ use App\Support\Profile;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class extends Component
+new #[Title('Anand Dubey — Laundry Industry Expert')] class extends Component
 {
     /**
      * @return array<string, mixed>
      */
     public function with(): array
     {
-        return [
-            'pageUrl' => route('home'),
-            'homeUrl' => route('home'),
-            'navigation' => Profile::navigation(),
-            'footerLinks' => Profile::footerLinks(),
+        $home = route('home');
 
-            'story' => Profile::story(),
+        return [
+            'pageUrl' => $home,
+            'homeUrl' => $home,
+            'navigation' => [
+                'About Anand' => route('about'),
+                'Expertise' => $home.'#expertise',
+                'Press' => $home.'#press',
+                'Gallery' => $home.'#gallery',
+            ],
+            'footerLinks' => [
+                'Home' => $home,
+                'About' => route('about'),
+                'Expertise' => $home.'#expertise',
+                'Press' => $home.'#press',
+                'Gallery' => $home.'#gallery',
+                'Contact' => route('about').'#contact',
+            ],
+
+            'quote' => Profile::story()['quotes'][0],
             'gallery' => Profile::gallery(),
             'albums' => Profile::galleryAlbums(),
-            'awards' => Profile::awards(),
-            'media' => Profile::media(),
-
-            'brands' => Profile::brands(),
-
-            'stats' => [
-                ['value' => 20, 'suffix' => '+', 'label' => 'Years in commercial & industrial laundry'],
-                ['value' => 11, 'suffix' => '', 'label' => 'Years leading Alliance Laundry Systems India'],
-                ['value' => 5000, 'suffix' => '+', 'label' => 'Speed Queen-equipped retail stores'],
-                ['value' => 9, 'suffix' => '', 'label' => 'JENSEN tunnel washers running in India'],
-            ],
-
-            'facts' => Profile::facts(),
+            'press' => collect(Profile::media())->unique('outlet')->take(4)->values()->all(),
+            'coverStory' => Profile::media()[0],
+            'articles' => array_slice(Profile::media(), 1),
 
             'expertise' => [
-                ['title' => 'Business development', 'body' => 'Opening new markets and turning early conversations into enduring commercial partnerships.'],
-                ['title' => 'Channel & dealer networks', 'body' => 'Building regional dealer ecosystems that scale service and machinery distribution nationwide.'],
-                ['title' => 'Market expansion', 'body' => 'Growing organised commercial laundry from pioneer outlets into a national retail category.'],
-                ['title' => 'Industrial laundry systems', 'body' => 'Delivering automated, water- and energy-efficient lines for hotels, hospitals, and institutions.'],
-            ],
-
-            'journey' => [
-                ['when' => '1991', 'title' => 'First from his region at JNV', 'body' => 'Became the first student from his region in Bhadohi, Uttar Pradesh, to qualify for Jawahar Navodaya Vidyalaya.'],
-                ['when' => 'Early career', 'title' => 'MBA, then multinationals', 'body' => 'The first MBA graduate from his community, he spent nearly a decade at Godrej & Boyce and KOHLER across business development, channel strategy and market expansion.'],
-                ['when' => '2014', 'title' => 'First employee in India', 'body' => 'Joined Alliance Laundry Systems as its first India hire, later serving as Country Manager for India, Nepal, and Bhutan.'],
-                ['when' => '2015', 'title' => 'Washeteria opens', 'body' => 'Partnered with ADD Laundry to launch Washeteria in Kharghar, Navi Mumbai — one of India’s earliest self-service laundromats.'],
-                ['when' => '2016', 'title' => 'UClean and the franchise model', 'body' => 'Collaborated with Arunabh Sinha and Franchise India to supply commercial equipment and technical backing for UClean’s launch.'],
-                ['when' => 'Pre-pandemic', 'title' => '~1,000 retail stores', 'body' => 'Organised retail laundry, powered by Speed Queen commercial washers, reached roughly a thousand outlets nationwide.'],
-                ['when' => 'Post-pandemic', 'title' => '5,000+ retail stores', 'body' => 'Guided a five-fold expansion as organised retail laundry franchises scaled rapidly across metro and emerging cities.'],
-                ['when' => 'June 2025', 'title' => 'Joins JENSEN Group', 'body' => 'Appointed Country Head for India and South Asia at JENSEN Group to lead heavy-duty, automated industrial laundry growth.'],
-                ['when' => 'Today', 'title' => 'Industrial laundry at scale', 'body' => 'Nine JENSEN tunnel washers operate across India — including four continuous processing lines for Indian Railways.'],
-            ],
-
-            'milestones' => [
-                ['year' => '2015', 'title' => 'Washeteria', 'place' => 'Kharghar, Navi Mumbai', 'body' => 'One of India’s earliest self-service laundromats, launched with ADD Laundry.'],
-                ['year' => '2016', 'title' => 'UClean', 'place' => 'With Arunabh Sinha & Franchise India', 'body' => 'Commercial machinery and technical backing that helped establish organised retail laundry franchising.'],
-                ['year' => '5×', 'title' => 'The scale-up', 'place' => 'Nationwide', 'body' => 'Speed Queen-equipped outlets grew from roughly 1,000 to more than 5,000 stores.'],
-            ],
-
-            'franchises' => ['UClean', 'TumbleDry', 'Fabrico', 'Waasle'],
-
-            'priorities' => [
-                ['title' => 'Automation at scale', 'body' => 'Tunnel washer lines that process linen continuously — including four lines running for Indian Railways.'],
-                ['title' => 'Service beyond the metros', 'body' => 'As demand spreads past the big cities: trained engineers in Tier-2 and Tier-3 cities, remote monitoring and local spare parts.'],
-                ['title' => 'Building skills', 'body' => 'Hands-on workshops today, and a JENSEN Academy model being explored with industry bodies to close the skills gap.'],
-            ],
-
-            'sectors' => [
-                'hospitality' => ['label' => 'Hospitality', 'title' => 'Five-star finish, at volume', 'body' => 'Luxury hotels need linen that is consistently immaculate. Flatwork ironers and automated wash lines deliver that finish while cutting water and energy per kilo.', 'points' => ['Flatwork ironers for sheets and table linen', 'Centralised laundry hubs serving multiple properties', 'Lower water and energy use per kilo']],
-                'healthcare' => ['label' => 'Healthcare', 'title' => 'Hygiene by design', 'body' => 'Hospital laundry must keep soiled and clean linen strictly apart. Barrier washers build that separation into the machine itself.', 'points' => ['Hospital barrier washers', 'Clear soiled / clean separation', 'Reliable, repeatable wash processes']],
-                'institutional' => ['label' => 'Institutional', 'title' => 'Industrial scale, automated', 'body' => 'Large institutions and central processing plants run on throughput. Tunnel washers process linen continuously with minimal manual handling.', 'points' => ['Industrial tunnel washers', 'Automated, continuous processing', 'Water- and energy-efficient operation']],
+                ['title' => 'Retail laundry', 'body' => 'Store formats and franchise models behind India’s organised laundry chains.'],
+                ['title' => 'Industrial laundry', 'body' => 'Automated plants for hotels, hospitals and Indian Railways.'],
+                ['title' => 'Sustainability', 'body' => 'Less water, energy and chemistry per kilo — without losing the finish.'],
             ],
         ];
     }

@@ -10,6 +10,8 @@
         ->map(fn (string $href): string => explode('#', $href, 2)[1])
         ->values();
 @endphp
+{{-- $overDarkHero: when true the bar starts transparent with light text over a dark hero, then turns white on scroll. --}}
+@php($overDarkHero = $overDarkHero ?? false)
 <header
     x-data="{
         scrolled: false,
@@ -17,55 +19,59 @@
         active: '',
         sections: @js($spySections),
         update() {
-            this.scrolled = window.scrollY > 8;
+            this.scrolled = window.scrollY > 24;
             this.active = '';
             for (const id of this.sections) {
                 const el = document.getElementById(id);
                 if (el && el.getBoundingClientRect().top <= 140) this.active = id;
             }
-        }
+        },
+        get light() { return {{ $overDarkHero ? 'true' : 'false' }} && ! this.scrolled && ! this.open }
     }"
     x-init="update()"
     @scroll.window.throttle.80ms="update()"
-    :class="scrolled || open ? '!border-border' : ''"
-    class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-neutral/85 text-secondary backdrop-blur-md transition-colors duration-300"
+    :class="light ? 'border-transparent bg-transparent text-tertiary' : 'border-border bg-surface/95 text-secondary backdrop-blur-md'"
+    class="fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300"
 >
-    <nav class="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-[72px] md:px-8">
-        <a href="{{ $homeUrl }}" class="text-lg font-semibold tracking-tight">Anand Dubey<span class="text-primary">.</span></a>
+    <nav class="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-6 px-5 md:h-20 md:px-10">
+        <a href="{{ $homeUrl }}" class="text-[15px] font-normal uppercase tracking-[0.28em]">Anand Dubey<span class="text-primary">.</span></a>
 
-        <ul class="hidden items-center gap-1 md:flex">
+        <ul class="hidden items-center lg:flex">
             @foreach ($navItems as $item)
-                <li wire:key="nav-{{ $item['label'] }}">
+                <li wire:key="nav-{{ $item['label'] }}" class="flex items-center">
+                    @unless ($loop->first)
+                        <span aria-hidden="true" class="h-3 w-px bg-current opacity-20"></span>
+                    @endunless
                     <a
                         href="{{ $item['href'] }}"
-                        :class="{{ $item['active'] }} ? 'bg-secondary/[0.06] text-secondary' : 'text-secondary/60 hover:text-secondary'"
-                        class="rounded-full px-4 py-2 text-[15px] transition-colors"
+                        :class="{{ $item['active'] }} ? 'text-primary' : 'opacity-75 hover:opacity-100'"
+                        class="px-5 text-[12px] uppercase tracking-[0.16em] transition"
                     >{{ $item['label'] }}</a>
                 </li>
             @endforeach
         </ul>
 
-        <button type="button" @click="$dispatch('open-contact')" class="btn-primary !hidden !h-10 !px-5 !text-sm md:!inline-flex">Get in touch</button>
+        <button type="button" @click="$dispatch('open-contact')" class="btn-primary !hidden !h-10 !px-6 !text-[12px] lg:!inline-flex">Work with me</button>
 
-        <button type="button" class="flex size-10 items-center justify-center rounded-full border border-border md:hidden" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <button type="button" class="flex size-10 items-center justify-center rounded-full border border-current/25 lg:hidden" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <path x-show="!open" d="M4 8h16M4 16h16" />
                 <path x-show="open" x-cloak d="M6 6l12 12M18 6L6 18" />
             </svg>
         </button>
     </nav>
 
-    <div x-show="open" x-cloak x-collapse class="border-t border-border md:hidden">
-        <ul class="flex flex-col px-5 py-4">
+    <div x-show="open" x-cloak x-collapse class="border-t border-border bg-surface lg:hidden">
+        <ul class="flex flex-col px-5 py-6">
             @foreach ($navigation as $label => $href)
-                <li wire:key="mobile-nav-{{ $label }}">
-                    <a href="{{ $href }}" @click="open = false" class="flex items-center justify-between py-3 text-xl font-medium tracking-tight">
-                        {{ $label }} <span class="text-stone" aria-hidden="true">→</span>
+                <li wire:key="mobile-nav-{{ $label }}" class="border-b border-border last:border-b-0">
+                    <a href="{{ $href }}" @click="open = false" class="flex items-center justify-between py-4 text-sm uppercase tracking-[0.18em]">
+                        {{ $label }} <span class="text-primary" aria-hidden="true">→</span>
                     </a>
                 </li>
             @endforeach
-            <li class="pt-3">
-                <button type="button" @click="open = false; $dispatch('open-contact')" class="btn-primary w-full justify-center">Get in touch</button>
+            <li class="pt-6">
+                <button type="button" @click="open = false; $dispatch('open-contact')" class="btn-primary w-full justify-center">Work with me</button>
             </li>
         </ul>
     </div>

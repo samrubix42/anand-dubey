@@ -25,9 +25,9 @@ class Profile
 
         return [
             'About' => route('about'),
+            'Expertise' => $home.'#expertise',
+            'Journey' => $home.'#journey',
             'Story' => $home.'#story',
-            'Career' => route('about').'#career',
-            'JENSEN' => $home.'#jensen',
             'Gallery' => $home.'#gallery',
             'Media' => $home.'#media',
         ];
@@ -43,12 +43,11 @@ class Profile
         return [
             'Home' => $home,
             'About' => route('about'),
+            'Expertise' => $home.'#expertise',
+            'Journey' => $home.'#journey',
             'Story' => $home.'#story',
             'Career' => route('about').'#career',
-            'Journey' => $home.'#journey',
-            'Impact' => $home.'#impact',
-            'JENSEN' => $home.'#jensen',
-            'Awards' => $home.'#awards',
+            'Sectors' => $home.'#sectors',
             'Gallery' => $home.'#gallery',
             'Media' => $home.'#media',
             'Contact' => route('about').'#contact',
@@ -63,8 +62,8 @@ class Profile
     public static function facts(): array
     {
         return [
+            'Expertise' => 'Commercial, retail & industrial laundry',
             'Current role' => 'Country Head, India & South Asia',
-            'Company' => 'JENSEN Group (since June 2025)',
             'Previously' => 'Country Manager, Alliance Laundry Systems (2014–2025)',
             'Experience' => '20+ years in commercial & industrial laundry',
             'Territory' => 'India · Nepal · Bhutan · South Asia',
@@ -79,7 +78,7 @@ class Profile
      */
     public static function brands(): array
     {
-        return ['Godrej & Boyce', 'KOHLER', 'Alliance Laundry Systems', 'Speed Queen', 'UClean', 'JENSEN Group'];
+        return ['Godrej & Boyce', 'KOHLER', 'Alliance Laundry Systems', 'Speed Queen', 'UClean', 'Washeteria'];
     }
 
     /**
@@ -88,7 +87,7 @@ class Profile
     public static function story(): array
     {
         return [
-            'intro' => 'From a farming family in a small Uttar Pradesh village to leading one of the world’s most respected laundry technology companies in South Asia.',
+            'intro' => 'From a farming family in a small Uttar Pradesh village to becoming one of the most trusted voices in India’s laundry industry.',
             'roots' => [
                 ['when' => 'Roots', 'title' => 'Purebadal, Bhadohi', 'body' => 'Grew up in a farming family in Purebadal, a small village in Uttar Pradesh’s Bhadohi district, where higher education was rare.'],
                 ['when' => '1991', 'title' => 'Jawahar Navodaya Vidyalaya', 'body' => 'Became the first student from his region to qualify for JNV — schooling that taught resilience, discipline and adaptability.'],
@@ -118,18 +117,14 @@ class Profile
         return [
             ['src' => 'images/gallery/speaking-laundry-automation.webp', 'alt' => 'Anand Dubey speaking on stage in front of a “Creating the future in laundry automation” slide', 'caption' => 'Creating the future in laundry automation', 'album' => 'events'],
             ['src' => 'images/gallery/iim-udaipur-01.webp', 'alt' => 'Anand Dubey speaking on a panel at IIM Udaipur', 'caption' => 'Panel discussion at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-01.webp', 'alt' => 'Anand Dubey at the Welcome to JENSEN China sign', 'caption' => 'Visiting JENSEN China', 'album' => 'jensen'],
             ['src' => 'images/gallery/india-laundry-franchise-summit.webp', 'alt' => 'Anand Dubey on the red carpet at the India Laundry Franchise Summit', 'caption' => 'India Laundry Franchise Summit', 'album' => 'events'],
             ['src' => 'images/gallery/iim-udaipur-03.webp', 'alt' => 'Group photo of participants at IIM Udaipur', 'caption' => 'With participants at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-03.webp', 'alt' => 'Discussing laundry equipment on the JENSEN China factory floor', 'caption' => 'On the JENSEN China production floor', 'album' => 'jensen'],
-            ['src' => 'images/gallery/jensen-factory-visit.webp', 'alt' => 'Anand Dubey outside a JENSEN facility', 'caption' => 'At a JENSEN facility', 'album' => 'jensen'],
             ['src' => 'images/gallery/iim-udaipur-06.webp', 'alt' => 'Anand Dubey receiving a memento at IIM Udaipur', 'caption' => 'Memento at IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-02.webp', 'alt' => 'Walking past a tunnel washer at the JENSEN China factory', 'caption' => 'Tunnel washer production, JENSEN China', 'album' => 'jensen'],
+            ['src' => 'images/gallery/jensen-china-02.webp', 'alt' => 'Discussing a washer-extractor drum on a factory floor', 'caption' => 'On the factory floor', 'album' => 'factory'],
             ['src' => 'images/gallery/iim-udaipur-08.webp', 'alt' => 'Panel of speakers seated at IIM Udaipur', 'caption' => 'Industry panel, IIM Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-07.webp', 'alt' => 'Group walking through the JENSEN China factory', 'caption' => 'Factory walkthrough, JENSEN China', 'album' => 'jensen'],
+            ['src' => 'images/gallery/jensen-china-07.webp', 'alt' => 'Group walking through a laundry equipment factory', 'caption' => 'Factory walkthrough', 'album' => 'factory'],
+            ['src' => 'images/gallery/iim-udaipur-04.webp', 'alt' => 'Anand Dubey answering a question in a classroom at IIM Udaipur', 'caption' => 'Answering questions at IIM Udaipur', 'album' => 'iim'],
             ['src' => 'images/gallery/iim-udaipur-02.webp', 'alt' => 'Anand Dubey at the Indian Institute of Management Udaipur entrance', 'caption' => 'Indian Institute of Management Udaipur', 'album' => 'iim'],
-            ['src' => 'images/gallery/jensen-china-09.webp', 'alt' => 'Two visitors at the Welcome to JENSEN China wall', 'caption' => 'Welcome to JENSEN China', 'album' => 'jensen'],
-            ['src' => 'images/gallery/jensen-china-10.webp', 'alt' => 'Group at the JENSEN China reception', 'caption' => 'With the JENSEN China team', 'album' => 'jensen'],
         ];
     }
 
@@ -138,7 +133,7 @@ class Profile
      */
     public static function galleryAlbums(): array
     {
-        return ['all' => 'All', 'events' => 'Events', 'iim' => 'IIM Udaipur', 'jensen' => 'JENSEN'];
+        return ['all' => 'All', 'events' => 'Events', 'iim' => 'IIM Udaipur', 'factory' => 'Factory visits'];
     }
 
     /**
@@ -148,7 +143,7 @@ class Profile
     {
         return [
             ['type' => 'Cover story', 'outlet' => 'CEO India Magazine', 'date' => 'Vol 8 · Issue 25', 'title' => 'The visionary behind India’s laundry revolution', 'url' => asset(self::MAGAZINE_PDF), 'image' => 'images/gallery/ceo-india-magazine-cover.webp'],
-            ['type' => 'Interview', 'outlet' => 'Clean India Journal', 'date' => 'Nov 2025', 'title' => 'JENSEN: Taking charge of the sustainable commercial laundry growth in India', 'url' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/', 'image' => null],
+            ['type' => 'Interview', 'outlet' => 'Clean India Journal', 'date' => 'Nov 2025', 'title' => 'Taking charge of sustainable commercial laundry growth in India', 'url' => 'https://cleanindiajournal.com/jensen-taking-charge-of-the-sustainable-commercial-laundry-gr0wth-in-india/', 'image' => null],
             ['type' => 'Profile', 'outlet' => 'The Eastern Herald', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://easternherald.com/2026/07/23/anand-dubey-global-icon-of-the-indian-laundry/', 'image' => null],
             ['type' => 'Profile', 'outlet' => 'Karostartup', 'date' => '2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry', 'image' => null],
             ['type' => 'Profile', 'outlet' => 'Today News Standard', 'date' => 'Jul 2026', 'title' => 'Anand Dubey: Global icon of the Indian laundry', 'url' => 'https://www.todaynewsstandard.co.in/2026/07/anand-dubey-global-icon-of-indian_084139137.html', 'image' => null],
@@ -161,9 +156,9 @@ class Profile
     public static function awards(): array
     {
         return [
-            ['year' => 'Cover story', 'title' => 'The Visionary Behind India’s Laundry Revolution', 'by' => 'CEO India Magazine · Vol 8, Issue 25', 'body' => 'Featured on the cover for leading India’s laundry revolution — from roots in rural Uttar Pradesh to building the future of commercial laundry at JENSEN.', 'url' => asset(self::MAGAZINE_PDF), 'linkLabel' => 'Read the cover story', 'image' => 'images/gallery/ceo-india-magazine-cover.webp', 'imageAlt' => 'CEO India Magazine cover featuring Anand Dubey', 'imagePosition' => 'object-top'],
+            ['year' => 'Cover story', 'title' => 'The Visionary Behind India’s Laundry Revolution', 'by' => 'CEO India Magazine · Vol 8, Issue 25', 'body' => 'Featured on the cover for leading India’s laundry revolution — from roots in rural Uttar Pradesh to building the future of commercial laundry.', 'url' => asset(self::MAGAZINE_PDF), 'linkLabel' => 'Read the cover story', 'image' => 'images/gallery/ceo-india-magazine-cover.webp', 'imageAlt' => 'CEO India Magazine cover featuring Anand Dubey', 'imagePosition' => 'object-top'],
             ['year' => 'Speaker', 'title' => 'Industry panel at IIM Udaipur', 'by' => 'Indian Institute of Management Udaipur', 'body' => 'Shared industry experience with participants on a panel at IIM Udaipur.', 'url' => self::LINKEDIN, 'linkLabel' => 'View on LinkedIn', 'image' => 'images/gallery/iim-udaipur-01.webp', 'imageAlt' => 'Anand Dubey speaking on a panel at IIM Udaipur', 'imagePosition' => 'object-center'],
-            ['year' => '2026', 'title' => 'Global Icon of the Indian Laundry', 'by' => 'Press profile · Karostartup & The Eastern Herald', 'body' => 'Profiled for shaping India’s commercial and retail laundry ecosystem — from early self-service laundromats and franchise expansion to industrial automation at JENSEN.', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry', 'linkLabel' => 'Read the feature', 'image' => 'images/gallery/speaking-laundry-automation.webp', 'imageAlt' => 'Anand Dubey speaking on laundry automation', 'imagePosition' => 'object-center'],
+            ['year' => '2026', 'title' => 'Global Icon of the Indian Laundry', 'by' => 'Press profile · Karostartup & The Eastern Herald', 'body' => 'Profiled for shaping India’s commercial and retail laundry ecosystem — from early self-service laundromats and franchise expansion to industrial laundry automation.', 'url' => 'https://www.karostartup.com/article/anand-dubey-global-icon-of-the-indian-laundry', 'linkLabel' => 'Read the feature', 'image' => 'images/gallery/speaking-laundry-automation.webp', 'imageAlt' => 'Anand Dubey speaking on laundry automation', 'imagePosition' => 'object-center'],
         ];
     }
 }

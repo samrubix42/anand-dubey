@@ -4,7 +4,7 @@ use App\Support\Profile;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('About Anand Dubey — Country Head, JENSEN Group India & South Asia')] class extends Component
+new #[Title('About Anand Dubey — Laundry Industry Expert')] class extends Component
 {
     /**
      * @return array<string, mixed>
@@ -20,7 +20,6 @@ new #[Title('About Anand Dubey — Country Head, JENSEN Group India & South Asia
             'brands' => Profile::brands(),
             'contactLinks' => [
                 'LinkedIn' => Profile::LINKEDIN,
-                'JENSEN Group' => 'https://www.jensen-group.com',
             ],
         ];
     }

@@ -12,7 +12,7 @@
                         <span class="text-secondary">About</span>
                     </nav>
                     <h1 class="mt-5 font-display text-[clamp(2.75rem,6vw,5.5rem)] uppercase leading-[0.95] text-secondary">About Anand Dubey<span class="text-primary">.</span></h1>
-                    <p class="mt-6 max-w-2xl text-body-lg text-secondary/70">Country Head for India &amp; South Asia at JENSEN Group, with two decades spent building India’s commercial and industrial laundry industry.</p>
+                    <p class="mt-6 max-w-2xl text-body-lg text-secondary/70">Laundry industry expert with two decades spent building India’s commercial, retail and industrial laundry sector.</p>
                 </div>
                 <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
                     <a href="#contact" class="btn-primary">Contact <span aria-hidden="true">→</span></a>

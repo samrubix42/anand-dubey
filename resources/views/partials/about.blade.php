@@ -9,7 +9,7 @@
         <div class="space-y-5 text-lg leading-relaxed text-secondary/70">
             <p>Anand Dubey is widely recognised for modernizing India’s commercial and retail laundry sector.</p>
             <p>After an MBA and roles at Godrej &amp; Boyce and KOHLER, he became Alliance Laundry Systems’ first employee in India in 2014 and spent eleven years building its dealer networks and the retail franchise model.</p>
-            <p>Since June 2025 he has led JENSEN Group in India and South Asia, focused on industrial and large on-premise laundry for healthcare, hospitality and industrial customers.</p>
+            <p>Today, as Country Head for India and South Asia, he focuses on industrial and large on-premise laundry for healthcare, hospitality and institutional customers.</p>
         </div>
 
         <div>
