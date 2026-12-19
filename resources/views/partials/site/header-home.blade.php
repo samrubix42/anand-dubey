@@ -38,7 +38,7 @@
                 <li wire:key="nav-{{ $item['label'] }}">
                     <a
                         href="{{ $item['href'] }}"
-                        :class="{{ $item['active'] }} && '!text-primary'"
+                        :class="{ '!text-primary': {{ $item['active'] }} }"
                         class="text-[15px] font-medium text-tertiary transition-colors hover:text-primary"
                     >{{ $item['label'] }}</a>
                 </li>

@@ -167,7 +167,7 @@
         </section>
     </main>
 
-    @include('partials.site.footer')
+    @include('partials.site.footer-home')
 
     @include('partials.site.contact-modal')
 </div>

@@ -118,8 +118,9 @@
      * Home page only — robinsharma.com look: square uppercase buttons with an arrow,
      * uppercase black section titles and grey subtitles.
      */
+    /* button-primary from robinsharma.com-DESIGN.md: orange pill, white label-md text, charcoal on hover. */
     .rs-btn {
-        @apply inline-flex h-12 items-center justify-center gap-3 rounded-none bg-black px-8 text-[15px] font-normal uppercase text-tertiary transition-colors duration-200 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+        @apply inline-flex h-12 items-center justify-center gap-3 rounded-full bg-primary px-7 text-sm font-normal uppercase tracking-[0.08em] text-tertiary transition-colors duration-200 hover:bg-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 
     .rs-btn-light {
