@@ -6,9 +6,9 @@
         @include('partials.site.page-hero', [
             'image' => 'images/pages/about-hero.webp',
             'imageWidth' => 1920,
-            'imageHeight' => 1080,
-            'imageAlt' => 'Anand Dubey standing beside industrial washer-extractors in a commercial laundry',
-            'imagePosition' => 'object-[70%_top]',
+            'imageHeight' => 1010,
+            'imageAlt' => 'Anand Dubey beside commercial washer-extractors at a laundry expo',
+            'imagePosition' => 'object-[88%_top]',
             'breadcrumb' => 'About',
             'titleSmall' => 'about',
             'titleLarge' => 'anand dubey',

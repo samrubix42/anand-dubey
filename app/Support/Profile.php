@@ -158,7 +158,6 @@ class Profile
             ['src' => 'images/gallery/primus-laundromat.webp', 'alt' => 'Anand Dubey at a Primus Laundromat stand', 'caption' => 'Primus Laundromat', 'album' => 'industry'],
             ['src' => 'images/gallery/expo-team.webp', 'alt' => 'Anand Dubey with the team at a Speed Queen and Alliance Laundry Systems expo stand', 'caption' => 'Expo stand with the team', 'album' => 'industry'],
             ['src' => 'images/gallery/speed-queen-stand.webp', 'alt' => 'Anand Dubey at a Speed Queen laundry equipment stand', 'caption' => 'Speed Queen stand', 'album' => 'industry'],
-            ['src' => 'images/gallery/commercial-laundry-expo.webp', 'alt' => 'Anand Dubey beside commercial washer-extractors at an expo', 'caption' => 'Commercial laundry machines', 'album' => 'industry'],
             ['src' => 'images/gallery/industrial-laundry-stand.webp', 'alt' => 'Anand Dubey at an industrial laundry exhibition stand', 'caption' => 'Industrial laundry exhibition', 'album' => 'industry'],
             ['src' => 'images/gallery/operator-training.webp', 'alt' => 'Anand Dubey with laundry operators after a training session', 'caption' => 'Operator training', 'album' => 'industry'],
             ['src' => 'images/gallery/iim-udaipur-09.webp', 'alt' => 'Participant asking a question during a session at IIM Udaipur', 'caption' => 'Q&A session, IIM Udaipur', 'album' => 'iim'],

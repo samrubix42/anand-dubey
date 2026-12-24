@@ -3,15 +3,26 @@
 use App\Support\Profile;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 new class extends Component
 {
+    use WithPagination;
+
+    public const PER_PAGE = 12;
+
+    #[Url(except: 'all')]
+    public string $album = 'all';
+
     public function render(): View
     {
         $photos = Profile::fullGallery();
 
-        return $this->view()->layoutData(['seo' => Seo::page('gallery', [[
+        $seo = Seo::page('gallery', [[
             '@type' => 'ItemList',
             '@id' => route('gallery').'#photos',
             'name' => 'Photos of Anand Dubey',
@@ -26,7 +37,42 @@ new class extends Component
                     'description' => $photo['alt'],
                 ],
             ])->all(),
-        ]])]);
+        ]]);
+
+        if ($this->getPage() > 1) {
+            $seo->canonical = route('gallery', ['page' => $this->getPage()]);
+            $seo->title .= ' | Page '.$this->getPage();
+        }
+
+        return $this->view()->layoutData(['seo' => $seo]);
+    }
+
+    public function setAlbum(string $album): void
+    {
+        if (array_key_exists($album, Profile::fullGalleryAlbums())) {
+            $this->album = $album;
+            $this->resetPage();
+        }
+    }
+
+    /**
+     * Photos for the current album, 12 per page.
+     */
+    #[Computed]
+    public function photos(): LengthAwarePaginator
+    {
+        $photos = collect(Profile::fullGallery())
+            ->when($this->album !== 'all', fn ($photos) => $photos->where('album', $this->album))
+            ->values();
+
+        $page = min($this->getPage(), max(1, (int) ceil($photos->count() / self::PER_PAGE)));
+
+        return new LengthAwarePaginator(
+            $photos->forPage($page, self::PER_PAGE)->values(),
+            $photos->count(),
+            self::PER_PAGE,
+            $page,
+        );
     }
 
     /**
@@ -34,20 +80,12 @@ new class extends Component
      */
     public function with(): array
     {
-        $photos = Profile::fullGallery();
-
         return [
             'pageUrl' => route('gallery'),
             'homeUrl' => route('home'),
             'navigation' => Profile::navigation(),
             'footerLinks' => Profile::footerLinks(),
-            'photos' => $photos,
             'albums' => Profile::fullGalleryAlbums(),
-            'lightboxItems' => collect($photos)->map(fn (array $photo): array => [
-                'src' => asset($photo['src']),
-                'alt' => $photo['alt'],
-                'caption' => $photo['caption'],
-            ])->values()->all(),
         ];
     }
 };

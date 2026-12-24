@@ -41,18 +41,49 @@ class SitePagesTest extends TestCase
         }
     }
 
-    public function test_gallery_page_shows_every_photo(): void
+    public function test_gallery_page_shows_the_first_twelve_photos_with_pagination(): void
     {
+        $photos = Profile::fullGallery();
+
         $response = $this->get('/gallery')
             ->assertOk()
             ->assertSeeLivewire('pages::gallery')
-            ->assertSee('Photo Gallery');
+            ->assertSee('Photo Gallery')
+            ->assertSee('aria-label="Gallery pages"', false)
+            ->assertDontSee('wire:key="photo-'.$photos[12]['src'].'"', false);
 
-        foreach (Profile::fullGallery() as $photo) {
-            $response->assertSee($photo['src'], false);
+        foreach (array_slice($photos, 0, 12) as $photo) {
+            $response->assertSee('wire:key="photo-'.$photo['src'].'"', false);
+        }
 
+        foreach ($photos as $photo) {
             $this->assertFileExists(public_path($photo['src']));
         }
+    }
+
+    public function test_gallery_pages_and_album_filter(): void
+    {
+        $photos = Profile::fullGallery();
+
+        Livewire::test('pages::gallery')
+            ->call('gotoPage', 2)
+            ->assertSee($photos[12]['src'], false)
+            ->assertDontSee($photos[0]['src'], false)
+            ->call('setAlbum', 'industry')
+            ->assertSet('album', 'industry')
+            ->assertSet('paginators.page', 1)
+            ->assertSee('images/gallery/softwash-launch.webp', false)
+            ->assertDontSee('images/gallery/iim-udaipur-01.webp', false)
+            ->call('setAlbum', 'not-an-album')
+            ->assertSet('album', 'industry');
+    }
+
+    public function test_gallery_page_two_has_its_own_canonical_url(): void
+    {
+        $this->get('/gallery?page=2')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="'.route('gallery', ['page' => 2]).'">', false)
+            ->assertSee('| Page 2</title>', false);
     }
 
     public function test_contact_page_renders_form_and_speaking_topics(): void

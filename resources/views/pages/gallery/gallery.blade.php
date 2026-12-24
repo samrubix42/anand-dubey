@@ -1,14 +1,20 @@
 <div
     class="home-rs overflow-x-clip"
     x-data="{
-        album: 'all',
         lightbox: null,
-        items: @js($lightboxItems),
-        step(direction) { this.lightbox = (this.lightbox + direction + this.items.length) % this.items.length },
+        index: 0,
+        items() { return [...this.$root.querySelectorAll('[data-photo]')].map((el) => JSON.parse(el.dataset.photo)) },
+        open(i) { this.index = i; this.lightbox = this.items()[i] },
+        step(direction) {
+            const items = this.items();
+            this.index = (this.index + direction + items.length) % items.length;
+            this.lightbox = items[this.index];
+        },
+        toGrid() { document.getElementById('photos').scrollIntoView({ behavior: 'smooth' }) },
     }"
     @keydown.escape.window="lightbox = null"
-    @keydown.arrow-right.window="lightbox !== null && step(1)"
-    @keydown.arrow-left.window="lightbox !== null && step(-1)"
+    @keydown.arrow-right.window="lightbox && step(1)"
+    @keydown.arrow-left.window="lightbox && step(-1)"
 >
     @include('partials.site.header-home')
 
@@ -28,7 +34,7 @@
         ])
 
         {{-- ───────────── Photos ───────────── --}}
-        <section aria-labelledby="photos-title" class="bg-surface">
+        <section id="photos" aria-labelledby="photos-title" class="bg-surface">
             <div class="mx-auto max-w-[1200px] px-5 py-24 md:px-10 md:py-32">
                 <div class="text-center">
                     <h2 id="photos-title" class="rs-title">Photo Gallery</h2>
@@ -38,24 +44,29 @@
                             <button
                                 wire:key="album-{{ $key }}"
                                 type="button"
-                                @click="album = '{{ $key }}'"
-                                :aria-pressed="album === '{{ $key }}'"
-                                :class="album === '{{ $key }}' ? 'border-black bg-black text-tertiary' : 'border-[#e2e2e2] text-black hover:border-black'"
-                                class="h-11 border px-6 text-sm uppercase transition-colors"
+                                wire:click="setAlbum('{{ $key }}')"
+                                aria-pressed="{{ $album === $key ? 'true' : 'false' }}"
+                                @class([
+                                    'h-11 border px-6 text-sm uppercase transition-colors',
+                                    'border-black bg-black text-tertiary' => $album === $key,
+                                    'border-[#e2e2e2] text-black hover:border-black' => $album !== $key,
+                                ])
                             >{{ $name }}</button>
                         @endforeach
                     </div>
                 </div>
 
-                <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($photos as $photo)
-                        <li
-                            wire:key="photo-{{ $loop->index }}"
-                            x-show="album === 'all' || album === '{{ $photo['album'] }}'"
-                            x-transition.opacity
-                        >
+                <ul class="mt-14 grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3" wire:loading.class="opacity-50">
+                    @foreach ($this->photos as $photo)
+                        <li wire:key="photo-{{ $photo['src'] }}">
                             <figure class="group relative overflow-hidden bg-[#efefef]">
-                                <button type="button" @click="lightbox = {{ $loop->index }}" class="block w-full cursor-zoom-in" aria-label="Open photo: {{ $photo['caption'] }}">
+                                <button
+                                    type="button"
+                                    data-photo="{{ json_encode(['src' => asset($photo['src']), 'alt' => $photo['alt'], 'caption' => $photo['caption']]) }}"
+                                    @click="open({{ $loop->index }})"
+                                    class="block w-full cursor-zoom-in"
+                                    aria-label="Open photo: {{ $photo['caption'] }}"
+                                >
                                     <img
                                         src="{{ asset($photo['src']) }}"
                                         alt="{{ $photo['alt'] }}"
@@ -69,6 +80,45 @@
                         </li>
                     @endforeach
                 </ul>
+
+                {{-- ───────────── Pagination ───────────── --}}
+                @if ($this->photos->hasPages())
+                    <nav aria-label="Gallery pages" class="mt-14 flex flex-wrap items-center justify-center gap-2">
+                        <button
+                            type="button"
+                            wire:click="previousPage"
+                            @click="toGrid()"
+                            @disabled($this->photos->onFirstPage())
+                            class="h-11 border border-[#e2e2e2] px-5 text-sm uppercase text-black transition-colors hover:border-black disabled:pointer-events-none disabled:opacity-30"
+                        ><span aria-hidden="true">←</span> Prev</button>
+
+                        @foreach (range(1, $this->photos->lastPage()) as $number)
+                            <button
+                                wire:key="page-{{ $number }}"
+                                type="button"
+                                wire:click="gotoPage({{ $number }})"
+                                @click="toGrid()"
+                                @if ($number === $this->photos->currentPage()) aria-current="page" @endif
+                                aria-label="Page {{ $number }}"
+                                @class([
+                                    'size-11 border text-sm transition-colors',
+                                    'border-black bg-black text-tertiary' => $number === $this->photos->currentPage(),
+                                    'border-[#e2e2e2] text-black hover:border-black' => $number !== $this->photos->currentPage(),
+                                ])
+                            >{{ $number }}</button>
+                        @endforeach
+
+                        <button
+                            type="button"
+                            wire:click="nextPage"
+                            @click="toGrid()"
+                            @disabled(! $this->photos->hasMorePages())
+                            class="h-11 border border-[#e2e2e2] px-5 text-sm uppercase text-black transition-colors hover:border-black disabled:pointer-events-none disabled:opacity-30"
+                        >Next <span aria-hidden="true">→</span></button>
+                    </nav>
+
+                    <p class="mt-5 text-center text-sm text-[#9c9c9c]">Showing {{ $this->photos->firstItem() }}–{{ $this->photos->lastItem() }} of {{ $this->photos->total() }} photos</p>
+                @endif
             </div>
         </section>
 
@@ -85,7 +135,7 @@
 
     {{-- ───────────── Lightbox ───────────── --}}
     <div
-        x-show="lightbox !== null"
+        x-show="lightbox"
         x-cloak
         x-transition.opacity
         class="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 md:p-10"
@@ -94,10 +144,10 @@
         aria-label="Photo viewer"
         @click.self="lightbox = null"
     >
-        <template x-if="lightbox !== null">
-            <figure x-trap.noscroll="lightbox !== null" class="flex max-h-full w-full max-w-5xl flex-col items-center">
-                <img :src="items[lightbox].src" :alt="items[lightbox].alt" class="max-h-[75svh] w-auto object-contain shadow-2xl">
-                <figcaption class="mt-4 text-center text-lg uppercase text-tertiary" x-text="items[lightbox].caption"></figcaption>
+        <template x-if="lightbox">
+            <figure x-trap.noscroll="lightbox" class="flex max-h-full w-full max-w-5xl flex-col items-center">
+                <img :src="lightbox.src" :alt="lightbox.alt" class="max-h-[75svh] w-auto object-contain shadow-2xl">
+                <figcaption class="mt-4 text-center text-lg uppercase text-tertiary" x-text="lightbox.caption"></figcaption>
                 <div class="mt-5 flex gap-3">
                     <button type="button" @click="step(-1)" class="rs-btn !h-10 !px-5 !text-sm border border-tertiary/30" aria-label="Previous photo">← Prev</button>
                     <button type="button" @click="lightbox = null" class="rs-btn !h-10 !px-5 !text-sm border border-tertiary/30">Close</button>
