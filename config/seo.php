@@ -16,10 +16,10 @@ return [
 
     /*
     | When false, every page sends "noindex, nofollow" and robots.txt blocks
-    | all crawlers. On by default only in production so staging and local
-    | copies never compete with the live site in search results.
+    | all crawlers. Off by default while the site runs on a temporary link;
+    | set SEO_INDEXING=true in the live .env at launch.
     */
-    'indexing' => (bool) env('SEO_INDEXING', env('APP_ENV') === 'production'),
+    'indexing' => (bool) env('SEO_INDEXING', false),
 
     'site_name' => 'Anand Dubey',
 
