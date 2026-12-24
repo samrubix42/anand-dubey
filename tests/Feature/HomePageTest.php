@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Support\Profile;
 use Illuminate\Support\Facades\Log;
 use Livewire\Livewire;
-use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
@@ -57,29 +56,6 @@ class HomePageTest extends TestCase
             ->assertDontSee('jensen-group.com', false);
     }
 
-    /**
-     * @return array<string, array{0: string}>
-     */
-    public static function homePageVariants(): array
-    {
-        return ['home2' => ['/home2']];
-    }
-
-    #[DataProvider('homePageVariants')]
-    public function test_home_pages_render_story_gallery_and_media_slider(string $path): void
-    {
-        $this->get($path)
-            ->assertOk()
-            ->assertSee('id="story"', false)
-            ->assertSee('id="gallery"', false)
-            ->assertSee('id="media"', false)
-            ->assertSee('Purebadal')
-            ->assertSee('Sansaadhan')
-            ->assertSee('iim-udaipur-01.webp', false)
-            ->assertSee('images/gallery/ceo-india-magazine-cover.webp', false)
-            ->assertSee('media/ceo-india-magazine-anand-dubey.pdf', false);
-    }
-
     public function test_about_page_renders_story_and_questions(): void
     {
         $this->get('/about')
@@ -96,22 +72,6 @@ class HomePageTest extends TestCase
             ->assertSee('Purebadal, Bhadohi')
             ->assertSee('Who is Anand Dubey?')
             ->assertSee(route('contact'), false);
-    }
-
-    public function test_career_timeline_switches_chapters(): void
-    {
-        Livewire::test('career-timeline')
-            ->assertSet('selected', 'jensen')
-            ->call('select', 'als')
-            ->assertSet('selected', 'als')
-            ->assertSee('Country Manager — India, Nepal & Bhutan');
-    }
-
-    public function test_career_timeline_ignores_unknown_chapters(): void
-    {
-        Livewire::test('career-timeline')
-            ->call('select', 'does-not-exist')
-            ->assertSet('selected', 'jensen');
     }
 
     public function test_contact_form_requires_valid_input(): void
@@ -138,23 +98,5 @@ class HomePageTest extends TestCase
             ->assertSet('name', '');
 
         Log::shouldHaveReceived('info')->once();
-    }
-
-    public function test_home2_page_renders_editorial_layout_and_images(): void
-    {
-        $this->get('/home2')
-            ->assertOk()
-            ->assertSeeLivewire('pages::home2')
-            ->assertSeeLivewire('contact-form')
-            ->assertSee('font-warikoo-sans', false)
-            ->assertSee('images/home2-hero-bg.webp')
-            ->assertSee('images/anand-dubey.webp')
-            ->assertSee('images/home2-facility.webp')
-            ->assertSee('images/home2-speaking.webp')
-            ->assertSee('images/impact-retail.webp')
-            ->assertSee('images/jensen-industrial.webp')
-            ->assertSee('Year by year')
-            ->assertDontSee('Three chapters')
-            ->assertSee('home2-contact-dialog-title');
     }
 }

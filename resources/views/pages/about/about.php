@@ -9,19 +9,7 @@ new class extends Component
 {
     public function render(): View
     {
-        return $this->view()->layoutData(['seo' => new Seo(
-            title: 'About Anand Dubey — From Navodaya to the World | Laundry Industry Leader',
-            description: 'Anand Dubey’s story: from Jawahar Navodaya Vidyalaya in rural Uttar Pradesh to Country Head – India & South Asia at JENSEN Group. Laundry industry leader since 2014, speaker and mentor.',
-            canonical: route('about'),
-            pageType: 'ProfilePage',
-            image: Profile::PORTRAIT,
-            imageAlt: 'Portrait of Anand Dubey',
-            type: 'profile',
-            breadcrumbs: [
-                ['name' => 'Home', 'url' => route('home')],
-                ['name' => 'About', 'url' => route('about')],
-            ],
-        )]);
+        return $this->view()->layoutData(['seo' => Seo::page('about')]);
     }
 
     /**
@@ -59,7 +47,7 @@ new class extends Component
             ],
 
             'questions' => [
-                ['question' => 'Who is Anand Dubey?', 'answer' => Profile::SUMMARY.' He grew up in Purebadal, Bhadohi, and studied at Jawahar Navodaya Vidyalaya, Gyanpur.'],
+                ['question' => 'Who is Anand Dubey?', 'answer' => Profile::summary().' He grew up in Purebadal, Bhadohi, and studied at Jawahar Navodaya Vidyalaya, Gyanpur.'],
                 ['question' => 'What does Anand Dubey do at JENSEN Group?', 'answer' => 'Since June 2025 he has been Country Head – India & South Asia at JENSEN Group, leading its industrial laundry business for hospitality, healthcare and institutional customers.'],
                 ['question' => 'What does Anand Dubey speak about?', 'answer' => 'Opportunities in traditional industries, the transformation of India’s laundry sector, careers beyond conventional choices, leadership and lifelong learning. His flagship keynote is “The Next Big Idea May Be Hiding in Plain Sight”.'],
                 ['question' => 'How can I invite Anand Dubey to speak?', 'answer' => 'Send an invitation through the contact page with your event, audience and preferred date.'],

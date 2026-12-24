@@ -4,11 +4,11 @@
     <main>
         {{-- ───────────── Hero ───────────── --}}
         @include('partials.site.page-hero', [
-            'image' => 'images/home2-hero-banner.webp',
-            'imageWidth' => 1344,
-            'imageHeight' => 756,
-            'imageAlt' => 'Studio portrait of Anand Dubey',
-            'imagePosition' => 'object-[75%_center]',
+            'image' => 'images/pages/press-hero.webp',
+            'imageWidth' => 1024,
+            'imageHeight' => 768,
+            'imageAlt' => 'Anand Dubey giving a television interview at a laundromat launch',
+            'imagePosition' => 'object-[75%_15%]',
             'breadcrumb' => 'Press',
             'titleSmall' => 'in the',
             'titleLarge' => 'press',
@@ -51,32 +51,16 @@
             </div>
         </section>
 
-        {{-- ───────────── Magazine covers ───────────── --}}
-        <section aria-labelledby="covers-title" class="bg-surface">
+        {{-- ───────────── All coverage ───────────── --}}
+        <section aria-labelledby="coverage-title" class="bg-surface">
             <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
-                <h2 id="covers-title" class="rs-title">Magazine Covers</h2>
-                <p class="rs-sub mt-4">Featured on the cover</p>
+                <h2 id="coverage-title" class="rs-title">All Coverage</h2>
+                <p class="rs-sub mt-4">Cover stories, interviews and profiles</p>
 
                 <ul class="mt-16 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($covers as $item)
-                        <li wire:key="cover-{{ $loop->index }}">
-                            @include('partials.press-card', ['item' => $item, 'aspect' => 'aspect-[3/4]'])
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        </section>
-
-        {{-- ───────────── Interviews and profiles ───────────── --}}
-        <section aria-labelledby="stories-title" class="bg-sand">
-            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
-                <h2 id="stories-title" class="rs-title">Featured Stories</h2>
-                <p class="rs-sub mt-4">Interviews and profiles</p>
-
-                <ul class="mt-16 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($stories as $item)
-                        <li wire:key="story-{{ $loop->index }}">
-                            @include('partials.press-card', ['item' => $item, 'aspect' => 'aspect-[4/3]'])
+                    @foreach ($coverage as $item)
+                        <li wire:key="coverage-{{ $loop->index }}">
+                            @include('partials.press-card', ['item' => $item])
                         </li>
                     @endforeach
                 </ul>
@@ -84,13 +68,12 @@
         </section>
 
         {{-- ───────────── Media enquiries ───────────── --}}
-        <section id="contact" class="bg-surface">
+        <section id="contact" class="bg-sand">
             <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
                 <h2 class="rs-title">Media Enquiries</h2>
                 <p class="rs-sub mt-4">Interviews, features, podcasts and panel discussions</p>
                 <div class="mt-10 flex flex-wrap justify-center gap-3">
                     <a href="{{ route('contact') }}" class="rs-btn">Get in touch <span aria-hidden="true">➜</span></a>
-                    <a href="{{ route('about') }}" class="rs-btn">Read his story</a>
                 </div>
             </div>
         </section>

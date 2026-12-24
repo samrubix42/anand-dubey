@@ -15,10 +15,11 @@
     <main>
         {{-- ───────────── Hero ───────────── --}}
         @include('partials.site.page-hero', [
-            'image' => 'images/gallery/speaking-laundry-automation.webp',
-            'imageWidth' => 1200,
-            'imageHeight' => 665,
-            'imageAlt' => 'Anand Dubey speaking on stage about laundry automation',
+            'image' => 'images/pages/gallery-hero.webp',
+            'imageWidth' => 1920,
+            'imageHeight' => 1280,
+            'imageAlt' => 'Anand Dubey lighting the ceremonial lamp at an IIM Sambalpur event',
+            'imagePosition' => 'object-[30%_center]',
             'breadcrumb' => 'Gallery',
             'titleSmall' => 'moments from',
             'titleLarge' => 'the field',

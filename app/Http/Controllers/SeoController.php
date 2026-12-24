@@ -27,7 +27,6 @@ class SeoController extends Controller
             ? [
                 'User-agent: *',
                 'Allow: /',
-                'Disallow: /home2',
                 'Disallow: /livewire',
                 '',
                 'Sitemap: '.route('sitemap'),

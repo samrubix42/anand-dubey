@@ -31,8 +31,8 @@ class SitePagesTest extends TestCase
         $response = $this->get('/press')
             ->assertOk()
             ->assertSeeLivewire('pages::press')
-            ->assertSee('Magazine Covers')
-            ->assertSee('Featured Stories')
+            ->assertSee('Cover Story')
+            ->assertSee('All Coverage')
             ->assertSee('Media Enquiries');
 
         foreach (Profile::media() as $item) {

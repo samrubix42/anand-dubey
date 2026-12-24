@@ -9,12 +9,7 @@ new class extends Component
 {
     public function render(): View
     {
-        return $this->view()->layoutData(['seo' => new Seo(
-            title: 'Anand Dubey — Laundry Industry Leader, Speaker & Mentor | India',
-            description: 'Anand Dubey is an industry leader, laundry expert, speaker and mentor. Since 2014 he has helped build India’s organised laundry industry — from early laundromats to 5,000+ retail stores.',
-            canonical: route('home'),
-            withEmployer: false,
-        )]);
+        return $this->view()->layoutData(['seo' => Seo::page('home')]);
     }
 
     /**

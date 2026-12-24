@@ -85,13 +85,6 @@ class SeoTest extends TestCase
         $this->get('/about')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
     }
 
-    public function test_alternate_home_design_is_never_indexed(): void
-    {
-        config(['seo.indexing' => true]);
-
-        $this->get('/home2')->assertSee('<meta name="robots" content="noindex, nofollow">', false);
-    }
-
     public function test_robots_txt_allows_crawling_and_points_to_the_sitemap_when_indexing(): void
     {
         config(['seo.indexing' => true]);
@@ -127,7 +120,6 @@ class SeoTest extends TestCase
         }
 
         $this->assertSame([route('home'), route('about'), route('press'), route('gallery'), route('certificates'), route('contact')], $locations);
-        $this->assertStringNotContainsString('home2', $response->getContent());
     }
 
     public function test_llms_txt_summarises_the_site_for_ai_assistants(): void

@@ -4,11 +4,11 @@
     <main>
         {{-- ───────────── Hero ───────────── --}}
         @include('partials.site.page-hero', [
-            'image' => 'images/home2-facility.webp',
-            'imageWidth' => 1248,
-            'imageHeight' => 832,
-            'imageAlt' => 'Anand Dubey inside a modern industrial laundry facility',
-            'imagePosition' => 'object-[center_15%]',
+            'image' => 'images/pages/about-hero.webp',
+            'imageWidth' => 1920,
+            'imageHeight' => 1080,
+            'imageAlt' => 'Anand Dubey standing beside industrial washer-extractors in a commercial laundry',
+            'imagePosition' => 'object-[70%_top]',
             'breadcrumb' => 'About',
             'titleSmall' => 'about',
             'titleLarge' => 'anand dubey',
@@ -20,10 +20,10 @@
         <section id="about" class="grid bg-surface lg:grid-cols-2">
             <div class="relative min-h-[420px] bg-black lg:min-h-[640px]">
                 <img
-                    src="{{ asset(\App\Support\Profile::PORTRAIT) }}"
-                    alt="Portrait of Anand Dubey, industry leader and laundry expert"
-                    width="1005"
-                    height="1421"
+                    src="{{ asset('images/pages/about-portrait.webp') }}"
+                    alt="Anand Dubey in a traditional shawl, thoughtful portrait"
+                    width="1065"
+                    height="1600"
                     loading="lazy"
                     class="absolute inset-0 size-full object-cover object-top grayscale"
                 >
@@ -35,7 +35,7 @@
                     <p class="rs-sub mt-4">Industry Leader · Laundry Expert · Speaker · Mentor</p>
 
                     {{-- Self-contained answer paragraph: what search engines and AI assistants quote for "Who is Anand Dubey?" --}}
-                    <p class="mt-8 text-lg leading-relaxed text-black">{{ \App\Support\Profile::SUMMARY }}</p>
+                    <p class="mt-8 text-lg leading-relaxed text-black">{{ \App\Support\Profile::summary() }}</p>
 
                     <a href="{{ route('contact') }}" class="rs-btn mt-10">Invite me to speak <span aria-hidden="true">➜</span></a>
                 </div>
@@ -92,10 +92,10 @@
         {{-- ───────────── Quote ───────────── --}}
         <section class="relative isolate overflow-hidden bg-secondary text-tertiary">
             <img
-                src="{{ asset('images/gallery/iim-udaipur-02.webp') }}"
+                src="{{ asset('images/pages/about-travel.webp') }}"
                 alt=""
-                width="800"
-                height="450"
+                width="1920"
+                height="1080"
                 loading="lazy"
                 class="absolute inset-0 -z-10 size-full object-cover opacity-30"
             >

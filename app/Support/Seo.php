@@ -5,8 +5,10 @@ namespace App\Support;
 /**
  * Search, social and structured-data metadata for one page.
  *
- * Page components hand an instance to their layout through Livewire's
- * layoutData(); the layout renders it with the partials.seo.head view.
+ * All titles, descriptions, images and Person data live in config/seo.php.
+ * Page components call Seo::page('<route name>') and hand the result to their
+ * layout through Livewire's layoutData(); the layout renders it with the
+ * partials.seo.head view.
  * Every page shares the same Person and WebSite entities (linked by @id),
  * so search engines and AI assistants see one consistent identity.
  */
@@ -30,6 +32,36 @@ class Seo
         public array $breadcrumbs = [],
         public array $schema = [],
     ) {}
+
+    /**
+     * Build a page's meta from its config/seo.php entry (keyed by route name).
+     *
+     * @param  list<array<string, mixed>>  $schema  Extra JSON-LD nodes for this page.
+     */
+    public static function page(string $route, array $schema = []): self
+    {
+        $page = config("seo.pages.{$route}");
+
+        throw_if($page === null, \InvalidArgumentException::class, "No SEO config for the [{$route}] page.");
+
+        $breadcrumbs = isset($page['breadcrumb'])
+            ? [['name' => 'Home', 'url' => route('home')], ['name' => $page['breadcrumb'], 'url' => route($route)]]
+            : [];
+
+        return new self(
+            title: $page['title'],
+            description: $page['description'],
+            canonical: route($route),
+            pageType: $page['page_type'] ?? 'WebPage',
+            image: $page['image'] ?? null,
+            imageAlt: $page['image_alt'] ?? null,
+            type: $page['og_type'] ?? 'website',
+            indexable: $page['indexable'] ?? true,
+            withEmployer: $page['with_employer'] ?? true,
+            breadcrumbs: $breadcrumbs,
+            schema: $schema,
+        );
+    }
 
     public function robots(): string
     {
@@ -74,7 +106,7 @@ class Seo
             'url' => $this->canonical,
             'name' => $this->title,
             'description' => $this->description,
-            'inLanguage' => 'en-IN',
+            'inLanguage' => config('seo.language'),
             'isPartOf' => ['@id' => self::websiteId()],
             'about' => ['@id' => self::personId()],
             'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $this->imageUrl()],
@@ -126,8 +158,8 @@ class Seo
             '@id' => self::websiteId(),
             'url' => route('home'),
             'name' => config('seo.site_name'),
-            'description' => 'Official website of Anand Dubey — industry leader, laundry expert, speaker and mentor.',
-            'inLanguage' => 'en-IN',
+            'description' => config('seo.site_description'),
+            'inLanguage' => config('seo.language'),
             'publisher' => ['@id' => self::personId()],
         ];
     }
@@ -139,42 +171,34 @@ class Seo
      */
     public static function person(bool $withEmployer = true): array
     {
+        $config = config('seo.person');
+
         $person = [
             '@type' => 'Person',
             '@id' => self::personId(),
-            'name' => 'Anand Dubey',
+            'name' => $config['name'],
             'url' => route('home'),
             'image' => [
                 '@type' => 'ImageObject',
-                'url' => asset(Profile::PORTRAIT),
-                'caption' => 'Anand Dubey',
+                'url' => asset($config['image']),
+                'caption' => $config['name'],
             ],
-            'description' => $withEmployer ? Profile::SUMMARY : 'Anand Dubey is an Indian industry leader, laundry expert, speaker and mentor who has helped build India’s organised laundry industry since 2014.',
-            'disambiguatingDescription' => 'Indian laundry industry leader, speaker and mentor from Bhadohi, Uttar Pradesh.',
-            'nationality' => ['@type' => 'Country', 'name' => 'India'],
-            'birthPlace' => ['@type' => 'Place', 'name' => 'Purebadal, Bhadohi, Uttar Pradesh, India'],
-            'alumniOf' => [
-                ['@type' => 'EducationalOrganization', 'name' => 'Jawahar Navodaya Vidyalaya, Gyanpur, Bhadohi'],
-                ['@type' => 'CollegeOrUniversity', 'name' => 'Indian Institute of Management Udaipur', 'url' => 'https://www.iimu.ac.in/'],
-            ],
-            'knowsAbout' => [
-                'Laundry industry',
-                'Industrial laundry',
-                'Commercial laundry',
-                'Retail laundry and laundromats',
-                'Laundry franchising',
-                'Sustainable laundry',
-                'Traditional industries',
-                'Entrepreneurship',
-                'Business leadership',
-                'Sales and channel development',
-            ],
+            'description' => $withEmployer ? $config['description'] : $config['description_without_employer'],
+            'disambiguatingDescription' => $config['disambiguating_description'],
+            'nationality' => ['@type' => 'Country', 'name' => $config['nationality']],
+            'birthPlace' => ['@type' => 'Place', 'name' => $config['birth_place']],
+            'alumniOf' => collect($config['alumni_of'])->map(fn (array $school): array => array_filter([
+                '@type' => $school['type'],
+                'name' => $school['name'],
+                'url' => $school['url'] ?? null,
+            ]))->all(),
+            'knowsAbout' => $config['knows_about'],
             'award' => collect(Profile::certificates())
                 ->where('category', 'award')
                 ->map(fn (array $certificate): string => $certificate['title'].' — '.$certificate['issuer'].' ('.substr($certificate['date'], 0, 4).')')
                 ->values()
                 ->all(),
-            'sameAs' => [Profile::LINKEDIN],
+            'sameAs' => $config['same_as'],
             'subjectOf' => collect(Profile::media())->map(fn (array $item): array => [
                 '@type' => 'Article',
                 'headline' => $item['title'],
@@ -185,11 +209,11 @@ class Seo
         ];
 
         if ($withEmployer) {
-            $person['jobTitle'] = 'Country Head – India & South Asia';
+            $person['jobTitle'] = $config['job_title'];
             $person['worksFor'] = [
                 '@type' => 'Organization',
-                'name' => 'JENSEN Group',
-                'url' => 'https://www.jensen-group.com/',
+                'name' => $config['employer']['name'],
+                'url' => $config['employer']['url'],
             ];
         }
 

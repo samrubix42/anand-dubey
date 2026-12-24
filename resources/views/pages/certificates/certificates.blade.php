@@ -16,10 +16,11 @@
     <main>
         {{-- ───────────── Hero ───────────── --}}
         @include('partials.site.page-hero', [
-            'image' => 'images/home2-speaking.webp',
-            'imageWidth' => 1248,
-            'imageHeight' => 832,
-            'imageAlt' => 'Anand Dubey speaking to an audience',
+            'image' => 'images/pages/certificates-hero.webp',
+            'imageWidth' => 1920,
+            'imageHeight' => 1280,
+            'imageAlt' => 'Anand Dubey receiving a Distinguished Speaker recognition on stage at IIM Sambalpur',
+            'imagePosition' => 'object-[35%_center]',
             'breadcrumb' => 'Certificates',
             'titleSmall' => 'certificates',
             'titleLarge' => '& awards',

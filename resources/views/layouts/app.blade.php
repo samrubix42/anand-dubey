@@ -8,7 +8,7 @@
         @php
             $seo ??= new \App\Support\Seo(
                 title: $title ?? config('seo.site_name'),
-                description: \App\Support\Profile::SUMMARY,
+                description: \App\Support\Profile::summary(),
                 canonical: url()->current(),
             );
         @endphp

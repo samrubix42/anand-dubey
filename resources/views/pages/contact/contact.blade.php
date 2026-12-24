@@ -4,10 +4,11 @@
     <main>
         {{-- ───────────── Hero ───────────── --}}
         @include('partials.site.page-hero', [
-            'image' => 'images/gallery/speaking-laundry-automation.webp',
-            'imageWidth' => 1200,
-            'imageHeight' => 665,
-            'imageAlt' => 'Anand Dubey speaking on stage about laundry automation',
+            'image' => 'images/pages/contact-hero.webp',
+            'imageWidth' => 1920,
+            'imageHeight' => 1280,
+            'imageAlt' => 'Anand Dubey in conversation on stage at the Ideas Matter Most talk show, IIM Sambalpur',
+            'imagePosition' => 'object-[70%_center]',
             'breadcrumb' => 'Contact',
             'titleSmall' => 'great conversations',
             'titleLarge' => 'begin with a hello',
