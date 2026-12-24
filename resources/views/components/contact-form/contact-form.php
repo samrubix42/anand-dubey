@@ -15,8 +15,8 @@ new class extends Component
     #[Validate('nullable|string|max:160')]
     public string $organisation = '';
 
-    #[Validate('required|in:hospitality,healthcare,institutional,retail,other')]
-    public string $topic = 'hospitality';
+    #[Validate('required|in:speaking,media,industry,collaboration,other')]
+    public string $topic = 'speaking';
 
     #[Validate('required|string|min:10|max:2000')]
     public string $message = '';
@@ -30,7 +30,7 @@ new class extends Component
         Log::info('Website enquiry received', $enquiry);
 
         $this->reset('name', 'email', 'organisation', 'message');
-        $this->topic = 'hospitality';
+        $this->topic = 'speaking';
         $this->sent = true;
     }
 

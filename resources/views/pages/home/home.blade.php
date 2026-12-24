@@ -1,6 +1,4 @@
 <div class="home-rs overflow-x-clip">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Libre+Baskerville&display=swap">
-
     @include('partials.site.header-home')
 
     <main>
@@ -123,9 +121,9 @@
                 <a href="{{ $coverStory['url'] }}" target="_blank" rel="noopener noreferrer" class="group mx-auto block w-full max-w-[360px] lg:mr-0">
                     <img
                         src="{{ asset($coverStory['image']) }}"
-                        alt="{{ $coverStory['outlet'] }} cover featuring Anand Dubey"
-                        width="1200"
-                        height="1697"
+                        alt="{{ $coverStory['imageAlt'] }}"
+                        width="{{ $coverStory['imageWidth'] }}"
+                        height="{{ $coverStory['imageHeight'] }}"
                         loading="lazy"
                         class="w-full rounded-lg transition-transform duration-500 group-hover:-translate-y-1"
                     >
@@ -139,23 +137,20 @@
                 <h2 id="more-press-title" class="rs-title">Featured Stories</h2>
                 <p class="rs-sub mt-4">Interviews and profiles</p>
 
-                <ul class="mt-16 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
+                <ul class="mt-16 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($articles as $article)
                         <li wire:key="article-{{ $loop->index }}">
-                            <a href="{{ $article['url'] }}" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col border border-[#e2e2e2] p-7 transition-colors hover:border-black">
-                                <span class="text-lg font-normal uppercase text-black">{{ $article['outlet'] }}</span>
-                                <span class="mt-1 text-sm text-[#9c9c9c]">{{ $article['date'] }}</span>
-                                <span class="mt-5 leading-relaxed text-black/75">{{ $article['title'] }}</span>
-                                <span class="mt-auto inline-flex items-center gap-2 pt-8 text-[15px] uppercase text-black transition-colors group-hover:text-primary">Read <span aria-hidden="true">➜</span></span>
-                            </a>
+                            @include('partials.press-card', ['item' => $article])
                         </li>
                     @endforeach
                 </ul>
+
+                <a href="{{ route('press') }}" class="rs-btn mt-14">All press coverage <span aria-hidden="true">➜</span></a>
             </div>
         </section>
 
         {{-- ───────────── Gallery ───────────── --}}
-        @include('partials.gallery', ['label' => 'Gallery'])
+        @include('partials.gallery', ['label' => 'Gallery', 'moreUrl' => route('gallery')])
 
         {{-- ───────────── Contact ───────────── --}}
         <section id="contact" class="bg-sand">

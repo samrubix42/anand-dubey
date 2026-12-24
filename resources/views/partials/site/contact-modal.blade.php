@@ -31,7 +31,7 @@
         >
             <div>
                 <span class="label-sm text-primary">Get in touch</span>
-                <h2 id="contact-dialog-title" class="mt-2 font-display text-4xl uppercase leading-none md:text-5xl">Let’s talk laundry<span class="text-primary">.</span></h2>
+                <h2 id="contact-dialog-title" class="mt-2 font-display text-4xl uppercase leading-none md:text-5xl">Let’s start a conversation<span class="text-primary">.</span></h2>
             </div>
             <button type="button" @click="show = false" class="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:border-secondary" aria-label="Close">
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6L6 18" /></svg>

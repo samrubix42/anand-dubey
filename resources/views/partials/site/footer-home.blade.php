@@ -8,7 +8,7 @@
         {{-- Brand --}}
         <div class="flex flex-col items-center py-20 text-center md:py-[100px]">
             <a href="#top" class="text-[22px] font-normal uppercase tracking-[5.5px] text-tertiary md:text-[28px]">Anand Dubey</a>
-            <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-[#a7a7a7]">Laundry industry expert. Two decades building India’s commercial, retail and industrial laundry sector.</p>
+            <p class="mt-5 max-w-md text-sm font-light leading-relaxed text-[#a7a7a7]">Traditional Industries. Extraordinary Possibilities. Industry leader, laundry expert, speaker and mentor.</p>
         </div>
 
         {{-- Navigation --}}

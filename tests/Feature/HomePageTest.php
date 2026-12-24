@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\Profile;
 use Illuminate\Support\Facades\Log;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -33,6 +34,18 @@ class HomePageTest extends TestCase
             ->assertSee('images/gallery/portrait-studio.webp')
             ->assertSee('contact-dialog-title')
             ->assertSee('Back to top');
+    }
+
+    public function test_home_page_shows_each_press_story_with_its_featured_image(): void
+    {
+        $response = $this->get('/')->assertOk()->assertSee('Featured Stories');
+
+        foreach (array_slice(Profile::media(), 1) as $article) {
+            $response->assertSee($article['image'], false)
+                ->assertSee($article['outlet']);
+
+            $this->assertFileExists(public_path($article['image']));
+        }
     }
 
     public function test_home_page_focuses_on_laundry_expertise_without_highlighting_jensen(): void
@@ -67,20 +80,22 @@ class HomePageTest extends TestCase
             ->assertSee('media/ceo-india-magazine-anand-dubey.pdf', false);
     }
 
-    public function test_about_page_renders_about_and_contact_sections(): void
+    public function test_about_page_renders_story_and_questions(): void
     {
         $this->get('/about')
             ->assertOk()
             ->assertSeeLivewire('pages::about')
-            ->assertSeeLivewire('contact-form')
             ->assertSee('About Anand Dubey')
             ->assertSee('id="about"', false)
-            ->assertSee('id="contact"', false)
-            ->assertSeeLivewire('career-timeline')
-            ->assertSee('Three chapters')
+            ->assertSee('id="story"', false)
+            ->assertSee('id="faq"', false)
+            ->assertSee('From Navodaya to the world')
+            ->assertSee('भ्रमण से भ्रम दूर होता है।')
+            ->assertDontSee('Three chapters')
             ->assertSee('At a glance')
             ->assertSee('Purebadal, Bhadohi')
-            ->assertSee('Get in touch');
+            ->assertSee('Who is Anand Dubey?')
+            ->assertSee(route('contact'), false);
     }
 
     public function test_career_timeline_switches_chapters(): void
@@ -115,8 +130,8 @@ class HomePageTest extends TestCase
         Livewire::test('contact-form')
             ->set('name', 'Priya Shah')
             ->set('email', 'priya@example.com')
-            ->set('topic', 'healthcare')
-            ->set('message', 'We are planning a centralized hospital laundry.')
+            ->set('topic', 'speaking')
+            ->set('message', 'We would like to invite Anand to speak at our summit.')
             ->call('send')
             ->assertHasNoErrors()
             ->assertSet('sent', true)

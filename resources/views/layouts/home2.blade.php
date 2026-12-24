@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="en-IN">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="robots" content="noindex, nofollow, noarchive">
+        <meta name="theme-color" content="#111111">
 
-        <title>{{ $title ?? config('app.name') }}</title>
-        <meta name="description" content="{{ $description ?? 'Anand Dubey — Country Head, India & South Asia at JENSEN Group. Building India’s modern laundry industry.' }}">
+        @php
+            $seo ??= new \App\Support\Seo(
+                title: $title ?? config('seo.site_name'),
+                description: \App\Support\Profile::SUMMARY,
+                canonical: url()->current(),
+            );
+        @endphp
+        @include('partials.seo.head', ['seo' => $seo])
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

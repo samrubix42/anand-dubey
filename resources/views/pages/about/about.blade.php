@@ -1,72 +1,155 @@
-<div class="overflow-x-clip">
-    @include('partials.site.header')
+<div class="home-rs overflow-x-clip">
+    @include('partials.site.header-home')
 
     <main>
-        {{-- ───────────── Page intro ───────────── --}}
-        <section id="top" class="border-b border-border">
-            <div class="mx-auto grid max-w-[1200px] items-end gap-10 px-5 pt-28 pb-14 md:px-8 md:pt-36 md:pb-20 lg:grid-cols-12 lg:gap-12">
-                <div class="lg:col-span-8">
-                    <nav aria-label="Breadcrumb" class="text-sm text-stone">
-                        <a href="{{ route('home') }}" class="transition-colors hover:text-secondary">Home</a>
-                        <span aria-hidden="true" class="mx-2">/</span>
-                        <span class="text-secondary">About</span>
-                    </nav>
-                    <h1 class="mt-5 font-display text-[clamp(2.75rem,6vw,5.5rem)] uppercase leading-[0.95] text-secondary">About Anand Dubey<span class="text-primary">.</span></h1>
-                    <p class="mt-6 max-w-2xl text-body-lg text-secondary/70">Laundry industry expert with two decades spent building India’s commercial, retail and industrial laundry sector.</p>
-                </div>
-                <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-                    <a href="#contact" class="btn-primary">Contact <span aria-hidden="true">→</span></a>
-                    <a href="{{ route('home') }}#story" class="btn-outline">Read his story</a>
+        {{-- ───────────── Hero ───────────── --}}
+        @include('partials.site.page-hero', [
+            'image' => 'images/home2-facility.webp',
+            'imageWidth' => 1248,
+            'imageHeight' => 832,
+            'imageAlt' => 'Anand Dubey inside a modern industrial laundry facility',
+            'imagePosition' => 'object-[center_15%]',
+            'breadcrumb' => 'About',
+            'titleSmall' => 'about',
+            'titleLarge' => 'anand dubey',
+            'lead' => 'From Navodaya to the world.',
+            'eyebrow' => 'Industry Leader · Speaker · Mentor',
+        ])
+
+        {{-- ───────────── Introduction: photo left, text right ───────────── --}}
+        <section id="about" class="grid bg-surface lg:grid-cols-2">
+            <div class="relative min-h-[420px] bg-black lg:min-h-[640px]">
+                <img
+                    src="{{ asset(\App\Support\Profile::PORTRAIT) }}"
+                    alt="Portrait of Anand Dubey, industry leader and laundry expert"
+                    width="1005"
+                    height="1421"
+                    loading="lazy"
+                    class="absolute inset-0 size-full object-cover object-top grayscale"
+                >
+            </div>
+
+            <div class="flex items-center px-5 py-20 md:px-16 lg:py-24">
+                <div class="max-w-lg">
+                    <h2 class="rs-title">Anand Dubey</h2>
+                    <p class="rs-sub mt-4">Industry Leader · Laundry Expert · Speaker · Mentor</p>
+
+                    {{-- Self-contained answer paragraph: what search engines and AI assistants quote for "Who is Anand Dubey?" --}}
+                    <p class="mt-8 text-lg leading-relaxed text-black">{{ \App\Support\Profile::SUMMARY }}</p>
+
+                    <a href="{{ route('contact') }}" class="rs-btn mt-10">Invite me to speak <span aria-hidden="true">➜</span></a>
                 </div>
             </div>
         </section>
 
-        {{-- ───────────── About ───────────── --}}
-        @include('partials.about', ['label' => '01 · About'])
-
-        {{-- ───────────── Career (Livewire) ───────────── --}}
-        <section id="career" class="scroll-mt-20 border-t border-border">
-            <div class="mx-auto max-w-[1200px] px-5 py-20 md:px-8 md:py-28">
-                <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                    <div class="max-w-2xl">
-                        <p class="label-sm text-primary">02 · Career</p>
-                        <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Three chapters</h2>
-                    </div>
-                    <p class="max-w-xs text-sm text-secondary/60">Tap a chapter to see the role, what it involved and what came of it.</p>
-                </div>
-
-                <livewire:career-timeline />
+        {{-- ───────────── Worked with (styled like "As featured on") ───────────── --}}
+        <section aria-label="Worked with" class="bg-[#efefef]">
+            <div class="mx-auto max-w-[1200px] px-5 py-14 text-center md:px-10 md:py-16">
+                <p class="text-sm font-normal uppercase tracking-[0.14em] text-[#666]">Worked with</p>
+                <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+                    @foreach ($brands as $brand)
+                        <li wire:key="brand-{{ $loop->index }}" class="font-serif-press text-xl text-[#8a8a8a] md:text-[22px]">{{ $brand }}</li>
+                    @endforeach
+                </ul>
             </div>
         </section>
 
-        {{-- ───────────── Contact (inline form) ───────────── --}}
-        <section id="contact" class="scroll-mt-20 border-t border-border bg-surface">
-            <div class="mx-auto grid max-w-[1200px] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
-                <div class="lg:col-span-5">
-                    <p class="label-sm text-primary">03 · Contact</p>
-                    <h2 class="mt-4 font-display text-[44px] uppercase leading-none md:text-6xl">Get in touch</h2>
-                    <p class="mt-5 max-w-md leading-relaxed text-secondary/65">Planning a centralised laundry hub, upgrading a hotel or hospital operation, or building a retail laundry brand? Send a message and Anand’s team will get back to you.</p>
+        {{-- ───────────── At a glance ───────────── --}}
+        <section aria-labelledby="glance-title" class="bg-sand">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                <h2 id="glance-title" class="rs-title">At a glance</h2>
 
-                    <ul class="mt-10 divide-y divide-border border-y border-border">
-                        @foreach ($contactLinks as $label => $url)
-                            <li wire:key="contact-link-{{ $loop->index }}">
-                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-4 font-medium transition-colors hover:text-primary">
-                                    {{ $label }}
-                                    <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
+                <dl class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($facts as $label => $value)
+                        <div wire:key="fact-{{ $loop->index }}">
+                            <dt class="text-sm uppercase tracking-[0.14em] text-[#9c9c9c]">{{ $label }}</dt>
+                            <dd class="mx-auto mt-3 max-w-[15rem] text-lg leading-snug text-black">{{ $value }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+            </div>
+        </section>
+
+        {{-- ───────────── My story ───────────── --}}
+        <section id="story" aria-labelledby="story-title" class="bg-surface">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 md:px-10 md:py-32">
+                <div class="text-center">
+                    <h2 id="story-title" class="rs-title">My Story</h2>
+                    <p class="rs-sub mt-4">From Navodaya to the world</p>
                 </div>
 
-                <div class="rounded-2xl border border-border bg-neutral lg:col-span-7">
-                    <livewire:contact-form />
+                <div class="mx-auto mt-16 max-w-2xl divide-y divide-[#e2e2e2]">
+                    @foreach ($chapters as $chapter)
+                        <article wire:key="chapter-{{ $chapter['id'] }}" id="{{ $chapter['id'] }}" class="py-10 first:pt-0 last:pb-0">
+                            <h3 class="text-xl font-normal uppercase text-black">{{ $chapter['title'] }}</h3>
+                            <p class="mt-4 text-lg leading-relaxed text-black/75">{{ $chapter['body'] }}</p>
+                        </article>
+                    @endforeach
                 </div>
+            </div>
+        </section>
+
+        {{-- ───────────── Quote ───────────── --}}
+        <section class="relative isolate overflow-hidden bg-secondary text-tertiary">
+            <img
+                src="{{ asset('images/gallery/iim-udaipur-02.webp') }}"
+                alt=""
+                width="800"
+                height="450"
+                loading="lazy"
+                class="absolute inset-0 -z-10 size-full object-cover opacity-30"
+            >
+            <figure class="mx-auto max-w-[1000px] px-5 py-28 text-center md:px-10 md:py-40">
+                <blockquote>
+                    <p lang="hi" class="text-[32px] font-light leading-[1.3] md:text-[48px]">“{{ $quote['text'] }}”</p>
+                    <p class="mt-4 text-xl font-light text-tertiary/80 md:text-2xl">{{ $quote['translation'] }}</p>
+                </blockquote>
+                <figcaption class="mt-8 text-sm uppercase tracking-[5px] text-tertiary/60">Anand Dubey</figcaption>
+            </figure>
+        </section>
+
+        {{-- ───────────── Expertise ───────────── --}}
+        <section id="expertise" aria-labelledby="expertise-title" class="bg-sand">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                <h2 id="expertise-title" class="rs-title">What I Do</h2>
+                <p class="rs-sub mt-4">Traditional does not mean outdated</p>
+
+                <div class="mt-16 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-10">
+                    @foreach ($expertise as $item)
+                        <article wire:key="expertise-{{ $loop->index }}">
+                            <h3 class="text-xl font-normal uppercase text-black">{{ $item['title'] }}</h3>
+                            <p class="mx-auto mt-4 max-w-xs leading-relaxed text-black/70">{{ $item['body'] }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ───────────── Quick answers (answer-engine friendly Q&A) ───────────── --}}
+        <section id="faq" aria-labelledby="faq-title" class="bg-surface">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 md:px-10 md:py-32">
+                <h2 id="faq-title" class="rs-title text-center">Quick Answers</h2>
+
+                <div class="mx-auto mt-16 max-w-2xl divide-y divide-[#e2e2e2]">
+                    @foreach ($questions as $item)
+                        <div wire:key="faq-{{ $loop->index }}" class="py-8 first:pt-0 last:pb-0">
+                            <h3 class="text-lg font-normal uppercase text-black">{{ $item['question'] }}</h3>
+                            <p class="mt-3 text-lg leading-relaxed text-black/75">{{ $item['answer'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- ───────────── Contact ───────────── --}}
+        <section id="contact" class="bg-sand">
+            <div class="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-10 md:py-32">
+                <h2 class="rs-title">Let’s Start a Conversation</h2>
+                <p class="rs-sub mt-4">The best chapters are still being written</p>
+                <a href="{{ route('contact') }}" class="rs-btn mt-10">Get in touch <span aria-hidden="true">➜</span></a>
             </div>
         </section>
     </main>
 
-    @include('partials.site.footer')
-
-    @include('partials.site.contact-modal')
+    @include('partials.site.footer-home')
 </div>

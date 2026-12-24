@@ -1,11 +1,22 @@
 <?php
 
 use App\Support\Profile;
-use Livewire\Attributes\Title;
+use App\Support\Seo;
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
-new #[Title('Anand Dubey — Laundry Industry Expert')] class extends Component
+new class extends Component
 {
+    public function render(): View
+    {
+        return $this->view()->layoutData(['seo' => new Seo(
+            title: 'Anand Dubey — Laundry Industry Leader, Speaker & Mentor | India',
+            description: 'Anand Dubey is an industry leader, laundry expert, speaker and mentor. Since 2014 he has helped build India’s organised laundry industry — from early laundromats to 5,000+ retail stores.',
+            canonical: route('home'),
+            withEmployer: false,
+        )]);
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -16,20 +27,8 @@ new #[Title('Anand Dubey — Laundry Industry Expert')] class extends Component
         return [
             'pageUrl' => $home,
             'homeUrl' => $home,
-            'navigation' => [
-                'About Anand' => route('about'),
-                'Expertise' => $home.'#expertise',
-                'Press' => $home.'#press',
-                'Gallery' => $home.'#gallery',
-            ],
-            'footerLinks' => [
-                'Home' => $home,
-                'About' => route('about'),
-                'Expertise' => $home.'#expertise',
-                'Press' => $home.'#press',
-                'Gallery' => $home.'#gallery',
-                'Contact' => route('about').'#contact',
-            ],
+            'navigation' => Profile::navigation(),
+            'footerLinks' => Profile::footerLinks(),
 
             'quote' => Profile::story()['quotes'][0],
             'gallery' => Profile::gallery(),

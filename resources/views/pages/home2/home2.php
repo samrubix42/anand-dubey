@@ -1,12 +1,26 @@
 <?php
 
 use App\Support\Profile;
+use App\Support\Seo;
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s Laundry Industry')] class extends Component
+new #[Layout('layouts::home2')] class extends Component
 {
+    /**
+     * Alternate design of the home page: kept out of search results so it never competes with "/".
+     */
+    public function render(): View
+    {
+        return $this->view()->layoutData(['seo' => new Seo(
+            title: 'Anand Dubey — Modernizing India’s Laundry Industry',
+            description: Profile::SUMMARY,
+            canonical: route('home2'),
+            indexable: false,
+        )]);
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -16,7 +30,7 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
             'navigation' => [
                 'About' => '#about',
                 'Story' => '#story',
-                'Career' => route('about').'#career',
+                'Career' => route('about'),
                 'Impact' => '#impact',
                 'JENSEN' => '#jensen',
                 'Gallery' => '#gallery',
@@ -27,7 +41,7 @@ new #[Layout('layouts::home2')] #[Title('Anand Dubey — Modernizing India’s L
                 'Home' => '#top',
                 'About' => '#about',
                 'Story' => '#story',
-                'Career' => route('about').'#career',
+                'Career' => route('about'),
                 'Impact' => '#impact',
                 'JENSEN' => '#jensen',
                 'Gallery' => '#gallery',

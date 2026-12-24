@@ -1,6 +1,7 @@
 {{--
     Auto-playing photo carousel with album filter and lightbox.
     Expects: $gallery (Profile::gallery()), $albums (Profile::galleryAlbums()), $label (e.g. "08 · Gallery").
+    Optional: $moreUrl (adds a "View full gallery" button).
 --}}
 <section
     id="gallery"
@@ -114,6 +115,12 @@
                 </button>
             </div>
         </div>
+
+        @isset($moreUrl)
+            <div class="mt-12 text-center">
+                <a href="{{ $moreUrl }}" class="rs-btn">View full gallery <span aria-hidden="true">➜</span></a>
+            </div>
+        @endisset
     </div>
 
     {{-- Lightbox --}}

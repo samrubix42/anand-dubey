@@ -8,7 +8,7 @@
         >
             <span class="label-sm text-primary">Message received</span>
             <p class="mt-4 font-serif text-3xl leading-tight md:text-headline-md">Thank you — Anand’s team will be in touch shortly.</p>
-            <button type="button" wire:click="startOver" class="btn-primary mt-8">Send another message</button>
+            <button type="button" wire:click="startOver" class="rs-btn mt-8">Send another message</button>
         </div>
     @else
         <form wire:submit="send" class="bg-surface px-6 pt-2 pb-6 text-on-surface md:px-10 md:pt-3 md:pb-8" novalidate>
@@ -35,7 +35,7 @@
             <fieldset class="mt-6">
                 <legend class="label-sm text-on-surface/70">Topic</legend>
                 <div class="mt-3 flex flex-wrap gap-2">
-                    @foreach (['hospitality' => 'Hospitality', 'healthcare' => 'Healthcare', 'institutional' => 'Institutional', 'retail' => 'Retail laundry', 'other' => 'Other'] as $value => $label)
+                    @foreach (['speaking' => 'Speaking invitation', 'media' => 'Media & podcasts', 'industry' => 'Laundry industry', 'collaboration' => 'Collaboration & NAVUDYAM', 'other' => 'Other'] as $value => $label)
                         <label wire:key="topic-{{ $value }}" class="cursor-pointer">
                             <input type="radio" wire:model.live="topic" value="{{ $value }}" class="peer sr-only">
                             <span class="chip border border-transparent transition-colors peer-checked:bg-secondary peer-checked:text-tertiary peer-focus-visible:border-primary hover:border-secondary">{{ $label }}</span>
@@ -52,10 +52,10 @@
             </label>
 
             <div class="mt-8 flex flex-wrap items-center gap-4">
-                <button type="submit" class="btn-primary" wire:loading.attr="disabled" wire:target="send">
+                <button type="submit" class="rs-btn disabled:opacity-50" wire:loading.attr="disabled" wire:target="send">
                     <span wire:loading.remove wire:target="send">Send message</span>
                     <span wire:loading wire:target="send">Sending…</span>
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true">➜</span>
                 </button>
 
             </div>

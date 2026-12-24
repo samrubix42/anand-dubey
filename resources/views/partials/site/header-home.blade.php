@@ -44,7 +44,7 @@
                 </li>
             @endforeach
             <li>
-                <button type="button" @click="$dispatch('open-contact')" class="text-[15px] font-medium text-tertiary transition-colors hover:text-primary">Contact</button>
+                <a href="{{ route('contact') }}" @if (request()->routeIs('contact')) aria-current="page" @endif @class(['text-[15px] font-medium transition-colors hover:text-primary', 'text-primary' => request()->routeIs('contact'), 'text-tertiary' => ! request()->routeIs('contact')])>Contact</a>
             </li>
         </ul>
 
@@ -65,7 +65,7 @@
                 </li>
             @endforeach
             <li>
-                <button type="button" @click="open = false; $dispatch('open-contact')" class="block w-full py-4 text-left text-[15px] font-medium">Contact</button>
+                <a href="{{ route('contact') }}" class="block w-full py-4 text-left text-[15px] font-medium">Contact</a>
             </li>
         </ul>
     </div>

@@ -26,7 +26,7 @@
                         class="flex h-full w-[300px] gap-5 rounded-md border bg-surface p-6 transition-colors hover:!border-secondary/30 md:w-[380px]"
                     >
                         @if ($item['image'])
-                            <img src="{{ asset($item['image']) }}" alt="" loading="lazy" class="h-28 w-20 shrink-0 rounded-md object-cover">
+                            <img src="{{ asset($item['image']) }}" alt="{{ $item['imageAlt'] }}" width="{{ $item['imageWidth'] }}" height="{{ $item['imageHeight'] }}" loading="lazy" class="h-28 w-20 shrink-0 rounded-md object-cover">
                         @endif
                         <span class="flex min-w-0 flex-col">
                             <span class="label-sm text-primary">{{ $item['type'] }}</span>
